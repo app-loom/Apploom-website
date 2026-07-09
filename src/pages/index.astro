@@ -1,0 +1,25 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import HomeHero from '../components/HomeHero.astro';
+import OurCompany from '../components/OurCompany.astro';
+import Features from '../components/Features.astro';
+import Services from '../components/Services.astro';
+import Process from '../components/Process.astro';
+import PricingPlans from '../components/PricingPlans.astro';
+import ContactSection from '../components/ContactSection.astro';
+---
+
+<SiteLayout>
+  <HomeHero />
+  <OurCompany />
+  <Features />
+  <Services />
+  <Process />
+  <PricingPlans />
+  <ContactSection />
+</SiteLayout>
+
+<script>
+  import '../scripts/scroll-reveal.js';
+  import '../scripts/counters.js';
+</script>

@@ -1,0 +1,151 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import FaqDropdown from '../../components/FaqDropdown.astro';
+import '../../styles/contact.css';
+import '../../styles/services.css';
+
+const faqs = [
+  { question: 'Why should I choose a custom web application?', answer: 'Custom web applications are tailored specifically to your business needs, offering flexibility, scalability, and unique features that off-the-shelf software cannot match. They provide better integration with your existing systems and improve overall user experience.' },
+  { question: 'How long does it take to develop a web application?', answer: 'The timeline for web application development varies based on project complexity, features, and design requirements. Small projects may take 2–8 weeks, while complex applications can require several months or more for full development and testing.' },
+  { question: 'How do you ensure the security of my web application?', answer: 'Security is a top priority. We implement best practices including data encryption, secure authentication, regular vulnerability assessments, and compliance with industry standards to protect your application and user data.' },
+  { question: 'Can you help with web app maintenance and updates?', answer: 'Yes, we offer comprehensive post-launch support including bug fixes, performance monitoring, security updates, and feature enhancements to keep your application running smoothly and up-to-date.' },
+];
+
+---
+
+<SiteLayout title="Custom Web Development - Apploom Technologies" description="Custom web development services with modern technologies, responsive design, and end-to-end project delivery.">
+  <main>
+    <div class="sv-hero">
+      <div class="sv-hero-image-wrap">
+        <img src="/assets/image/cwd/background.png" alt="Custom Web Development" class="sv-hero-image" style="animation: heroBgZoom 2s ease-out forwards;" />
+      </div>
+      <div class="sv-hero-overlay"></div>
+      <div class="hero-dot-overlay"></div>
+
+      <div class="sv-hero-content">
+        <h1 class="sv-hero-title hero-title-animate">
+          Custom Web Development
+          <span class="sv-hero-underline hero-underline-animate"></span>
+        </h1>
+        <p class="sv-hero-breadcrumb hero-breadcrumb-animate">
+          <a href="/">Home</a>{' '}
+          <span class="sv-sep">»</span>{' '}
+          <span class="sv-current">Custom Web Development</span>
+        </p>
+      </div>
+    </div>
+
+    <section class="sv-intro">
+      <div class="sv-intro-container">
+        <div class="reveal-left">
+          <h2 class="sv-intro-heading">Custom Web Development</h2>
+          <p class="sv-intro-text">At Apploom Technologies, we specialize in building robust, scalable, and innovative web applications tailored to your business needs. Our expert team crafts user-friendly and high-performance web solutions that operate seamlessly across all devices and browsers, helping your business enhance productivity, customer engagement, and digital presence.</p>
+          <a href="/contact">
+            <button class="sv-btn-primary sv-btn-scale">Get Started →</button>
+          </a>
+        </div>
+
+        <div class="reveal-right">
+          <ul class="sv-checklist-list sv-checklist">
+            <li class="sv-checklist-item sv-checklist-hover">
+              <svg class="sv-checklist-icon-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <span>Customized Solutions</span>
+            </li>
+            <li class="sv-checklist-item sv-checklist-hover">
+              <svg class="sv-checklist-icon-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <span>Expert Team</span>
+            </li>
+            <li class="sv-checklist-item sv-checklist-hover">
+              <svg class="sv-checklist-icon-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <span>Agile Process</span>
+            </li>
+            <li class="sv-checklist-item sv-checklist-hover">
+              <svg class="sv-checklist-icon-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <span>Focus on Security</span>
+            </li>
+            <li class="sv-checklist-item sv-checklist-hover">
+              <svg class="sv-checklist-icon-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <span>Scalable Architecture</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sv-features">
+      <div class="sv-features-container">
+        <div class="sv-features-grid-3">
+          <div class="sv-feature-card service-feature-card reveal">
+            <div class="relative z-10">
+              <svg class="sv-feature-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+              <h3 class="sv-feature-title">Requirement Analysis</h3>
+              <p class="sv-feature-desc">We collaborate with stakeholders to understand your business objectives, target audience, and functional requirements. This phase ensures clarity and sets a strong foundation for the project.</p>
+            </div>
+          </div>
+          <div class="sv-feature-card service-feature-card reveal" data-delay="100">
+            <div class="relative z-10">
+              <svg class="sv-feature-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+              <h3 class="sv-feature-title">Planning & Strategy</h3>
+              <p class="sv-feature-desc">Our team devises a detailed project plan, defining the technology stack, application architecture, timeline, and milestones to ensure an efficient development lifecycle.</p>
+            </div>
+          </div>
+          <div class="sv-feature-card service-feature-card reveal" data-delay="200">
+            <div class="relative z-10">
+              <svg class="sv-feature-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect></svg>
+              <h3 class="sv-feature-title">UI/UX Design</h3>
+              <p class="sv-feature-desc">With a focus on intuitive design, we create wireframes, prototypes, and visually appealing interfaces that provide engaging and seamless user experiences.</p>
+            </div>
+          </div>
+          <div class="sv-feature-card service-feature-card reveal" data-delay="300">
+            <div class="relative z-10">
+              <svg class="sv-feature-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <h3 class="sv-feature-title">Front-End Development</h3>
+              <p class="sv-feature-desc">Using modern technologies like HTML5, CSS3, JavaScript, and frameworks (React, Angular, Vue.js), we build responsive and dynamic user interfaces.</p>
+            </div>
+          </div>
+          <div class="sv-feature-card service-feature-card reveal" data-delay="400">
+            <div class="relative z-10">
+              <svg class="sv-feature-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <h3 class="sv-feature-title">Back-End Development</h3>
+              <p class="sv-feature-desc">We develop robust server-side logic, database management, APIs, and integrations using Node.js, Python, Ruby, or Java to handle business logic and data securely.</p>
+            </div>
+          </div>
+          <div class="sv-feature-card service-feature-card reveal" data-delay="500">
+            <div class="relative z-10">
+              <svg class="sv-feature-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <h3 class="sv-feature-title">Testing & QA</h3>
+              <p class="sv-feature-desc">Our rigorous testing process includes functionality testing, performance optimization, security checks, and user acceptance testing to ensure a flawless product.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sv-faq">
+      <div class="sv-faq-container">
+        <div class="sv-gallery reveal-left">
+          <div class="sv-gallery-item">
+            <img src="/assets/image/CMS/1 (1).webp" alt="Business team working" class="sv-gallery-img" />
+          </div>
+          <div class="sv-gallery-item">
+            <img src="/assets/image/CMS/1 (2).webp" alt="Developer coding on laptop" class="sv-gallery-img" />
+          </div>
+          <div class="sv-stats-card">
+            <h2 class="sv-stats-number">10+</h2>
+            <p class="sv-stats-label">Years of Custom Web Development Excellence</p>
+          </div>
+        </div>
+
+        <div class="reveal-right">
+          <p class="sv-faq-subtitle">FAQs</p>
+          <h2 class="sv-faq-heading">Custom Web Development Questions Answered</h2>
+          <FaqDropdown faqs={faqs} />
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
+
+<script>
+  import '../../scripts/scroll-reveal.js';
+</script>

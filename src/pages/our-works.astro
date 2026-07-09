@@ -1,0 +1,134 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { Icon } from 'astro-icon/components';
+import '../styles/ourworks.css';
+
+const techIcons: Record<string, string> = {
+  'React JS': 'logos:react',
+  'Node JS': 'logos:nodejs-icon',
+  'Mongo DB': 'logos:mongodb-icon',
+  'AWS': 'logos:aws',
+  'Python': 'logos:python',
+  'SQL': 'logos:mysql',
+  'GCP': 'logos:google-cloud',
+  'JavaScript': 'logos:javascript',
+  'Bootstrap': 'logos:bootstrap',
+  'HTML': 'logos:html-5',
+  'CSS': 'logos:css-3',
+  'Kotlin': 'logos:kotlin',
+  'Java': 'logos:java',
+  'Flask': 'logos:flask',
+  'Next JS': 'logos:nextjs',
+};
+
+const projects = [
+  {
+    title: 'NIEPMED',
+    description: 'For NIEPMED, we developed a fully customized ERP solution tailored to their management needs. This ERP system covers the complete employee lifecycle, including recruitment, salary processing, payslip generation, attendance tracking, and expense management, providing an end-to-end management software solution designed specifically to meet their requirements.',
+    tech: ['Next JS', 'Node JS', 'Mongo DB', 'GCP'],
+    image: '/assets/image/tech/ourwork/niepmed.png',
+  },
+  {
+    title: 'The Tamil Nadu Billiards & Snooker Association',
+    description: 'We developed applications to manage live tournament scorecards. Android devices were deployed across nearly 25 tables, where referees could update scores in real time. The scores were instantly displayed on the big screen, while our software automatically scheduled the next match for the winner, continuing until the final result. This solution enabled smooth, automated tournaments with minimal manpower.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Kotlin', 'Java', 'SQL'],
+    image: '/assets/image/tech/ourwork/tnbsa.png',
+  },
+  {
+    title: 'RGLSI',
+    description: 'We created a customized room booking software for RGLSI that streamlines the entire process of room reservations and payment management. The system handles expense and income calculations, along with generating detailed reports, making it a complete end-to-end management solution.',
+    tech: ['Next JS', 'Node JS', 'Mongo DB', 'GCP'],
+    image: '/assets/image/tech/ourwork/rglsi.png',
+  },
+  {
+    title: 'Royal Enfield',
+    description: 'For Royal Enfield, we developed a monitoring software solution tailored for their IT team. Since their salary structure is based on the number of hours spent on specific software (like Photoshop), this system was designed to track exact work time, integrating with salary calculations for accurate payroll processing.',
+    tech: ['Flask', 'Python', 'SQL'],
+    image: '/assets/image/tech/ourwork/royalenfield.png',
+  },
+  {
+    title: 'Equitas Bank',
+    description: 'Equitas Bank conducts a yearly appreciation meet for their employees. For this, we created a virtual award function portal that showcases nominees, includes an online photo booth, interactive engagement activities, and group user chat features for participants.',
+    tech: ['React JS', 'Node JS', 'Mongo DB', 'AWS'],
+    image: '/assets/image/tech/ourwork/equitas.png',
+  },
+  {
+    title: 'Annai Vailankanni Arts And Science College, Thanjavur',
+    description: 'We developed an admission portal with OTP validation for Annai Vailankanni Arts and Science College to ensure secure and seamless student registration and application management.',
+    tech: ['React JS', 'Node JS', 'Mongo DB', 'AWS'],
+    image: '/assets/image/tech/ourwork/annai-vailankanni.png',
+  },
+  {
+    title: 'Xavier ITI, Thanjavur',
+    description: 'For Xavier ITI, we created billing software supporting product sales. It includes billing management, gate pass generation, online payments, expense/income tracking, and daily financial reports for complete business visibility.',
+    tech: ['React JS', 'Node JS', 'Mongo DB', 'AWS'],
+    image: '/assets/image/tech/ourwork/iti.png',
+  },
+];
+---
+
+<SiteLayout title="Our Works - Apploom Technologies" description="Explore our portfolio of successful projects spanning web development, mobile apps, ERP, and digital transformation.">
+  <div class="relative w-full h-[420px] md:h-[520px] mt-20 flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0">
+      <img src="/assets/image/tech/ourwork/background.jpg" alt="Our Works" class="absolute inset-0 w-full h-full object-cover opacity-90" />
+    </div>
+    <div class="absolute inset-0 bg-black/50"></div>
+    <div class="hero-dot-overlay"></div>
+    <div class="absolute z-10 text-center px-6">
+      <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-6 relative">
+        Our Works
+        <span class="absolute left-1/2 -translate-x-1/2 bottom-0 h-1 w-28 bg-gradient-to-r from-blue-600 to-cyan-400 rounded-full"></span>
+      </h1>
+      <p class="text-gray-200 text-lg">
+        <a href="/" class="font-bold text-gray-100 hover:text-cyan-300 transition">Home</a>
+        <span class="text-cyan-400"> » </span>
+        <span class="text-cyan-400">Our Works</span>
+      </p>
+    </div>
+  </div>
+
+  <section class="projects-section">
+    <div class="project-orb project-orb--blue"></div>
+    <div class="project-orb project-orb--cyan"></div>
+
+    <div class="container">
+
+      {projects.map((project, index) => {
+        const isEven = index % 2 === 0;
+        const rowClass = isEven ? 'project-row--even' : 'project-row--odd';
+        return (
+          <div class={`project-row ${rowClass}`}>
+            <div class={`project-image-wrap ${isEven ? 'reveal-stagger-left' : 'reveal-stagger-right'}`}>
+              <img src={project.image} alt={project.title} loading="lazy" />
+            </div>
+
+            <div class={`project-content ${isEven ? 'reveal-stagger-right' : 'reveal-stagger-left'}`}>
+              <div class="project-number">{String(index + 1).padStart(2, '0')}</div>
+              <h3 class="project-title">{project.title}</h3>
+              <p class="project-description">{project.description}</p>
+              <div class="tech-pills">
+                {project.tech.map((t) => {
+                  const iconName = techIcons[t];
+                  return (
+                    <span class="tech-pill">
+                      {iconName ? (
+                        <Icon name={iconName} class="tech-pill-icon" width="18" height="18" />
+                      ) : (
+                        <span class="tech-pill-icon" style="width:18px;height:18px;"></span>
+                      )}
+                      <span>{t}</span>
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  import '../scripts/scroll-reveal.js';
+</script>

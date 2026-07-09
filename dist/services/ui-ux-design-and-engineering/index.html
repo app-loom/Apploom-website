@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>UI/UX Design and Engineering - Apploom Technologies</title><meta name="description" content="Expert UI/UX design and engineering services. We create intuitive, accessible, and beautiful digital experiences."><link rel="icon" href="/favicon.ico"><link rel="sitemap" href="/sitemap.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/_astro/SiteLayout.Cr0K4R-W.css"><link rel="stylesheet" href="/_astro/contact.8wVqIbde.css"><link rel="stylesheet" href="/_astro/services.T5TJO-f1.css"></head><body><header class="navbar scrolled" id="navbar"><div class="navbar-container"><div class="navbar-logo"><a href="/"><img src="/assets/icons/logo.png" alt="Company Logo"></a></div><nav class="navbar-desktop"><a href="/" class="navbar-link" style="animation-delay: 0.3s"><span>Home</span><span class="navbar-underline"></span></a><div class="dropdown-wrapper"><div class="dropdown-trigger active"><span>Services ▾</span><span class="underline-bar"></span></div><div class="dropdown-menu"><ul class="dropdown-list"><li class="dropdown-li"><a href="/services/ui-ux-design-and-engineering" class="dropdown-item">UI/UX Design and Engineering</a></li><li class="dropdown-li"><a href="/services/custom-web-development" class="dropdown-item">Custom Web Development</a></li><li class="dropdown-li"><a href="/services/mobile-app-development" class="dropdown-item">Mobile App Development</a></li><li class="dropdown-li"><a href="/services/e-commerce-Development" class="dropdown-item">Website &amp; E-commerce Development</a></li><li class="dropdown-li"><a href="/services/custom-cms-development" class="dropdown-item">Custom CMS Development</a></li><li class="dropdown-li"><a href="/services/erp-solutions" class="dropdown-item">ERP Solutions</a></li><li class="dropdown-li"><a href="/services/tech-consulting" class="dropdown-item">Tech Consultant</a></li><li class="dropdown-li"><a href="/services/automation" class="dropdown-item">Automation</a></li></ul></div></div><a href="/our-works" class="navbar-link" style="animation-delay: 0.5s"><span>Our Works</span><span class="navbar-underline"></span></a><a href="/aboutus" class="navbar-link" style="animation-delay: 0.6000000000000001s"><span>About Us</span><span class="navbar-underline"></span></a><a href="/contact" class="navbar-link" style="animation-delay: 0.7s"><span>Contact</span><span class="navbar-underline"></span></a></nav><div class="navbar-cta-wrapper"><a href="/contact" class="navbar-cta-btn" id="navbarCta"><span class="navbar-cta-text">Get A Quote »</span><span class="navbar-cta-cover"></span></a></div><button class="navbar-hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line class="hamburger-line hamburger-line-top" x1="3" y1="6" x2="21" y2="6"></line><line class="hamburger-line hamburger-line-middle" x1="3" y1="12" x2="21" y2="12"></line><line class="hamburger-line hamburger-line-bottom" x1="3" y1="18" x2="21" y2="18"></line></svg></button></div><div class="navbar-mobile" id="mobileMenu" aria-hidden="true"><div class="navbar-mobile-backdrop" data-nav-close></div><div class="navbar-mobile-panel"><div class="navbar-mobile-inner"><a href="/" class="navbar-mobile-link" data-nav-close><span class="navbar-mobile-link-text">Home<span class="navbar-mobile-underline"></span></span></a><div class="navbar-mobile-group"><button class="navbar-mobile-toggle active"><span class="navbar-mobile-toggle-text"><span>Services</span><span class="navbar-mobile-toggle-underline"></span></span><svg class="navbar-mobile-chevron open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div class="navbar-mobile-submenu open"><a href="/services/ui-ux-design-and-engineering" class="navbar-mobile-sublink" data-nav-close>UI/UX Design and Engineering</a><a href="/services/custom-web-development" class="navbar-mobile-sublink" data-nav-close>Custom Web Development</a><a href="/services/mobile-app-development" class="navbar-mobile-sublink" data-nav-close>Mobile App Development</a><a href="/services/e-commerce-Development" class="navbar-mobile-sublink" data-nav-close>Website &amp; E-commerce Development</a><a href="/services/custom-cms-development" class="navbar-mobile-sublink" data-nav-close>Custom CMS Development</a><a href="/services/erp-solutions" class="navbar-mobile-sublink" data-nav-close>ERP Solutions</a><a href="/services/tech-consulting" class="navbar-mobile-sublink" data-nav-close>Tech Consultant</a><a href="/services/automation" class="navbar-mobile-sublink" data-nav-close>Automation</a></div></div><a href="/our-works" class="navbar-mobile-link" data-nav-close><span class="navbar-mobile-link-text">Our Works<span class="navbar-mobile-underline"></span></span></a><a href="/aboutus" class="navbar-mobile-link" data-nav-close><span class="navbar-mobile-link-text">About Us<span class="navbar-mobile-underline"></span></span></a><a href="/contact" class="navbar-mobile-link" data-nav-close><span class="navbar-mobile-link-text">Contact<span class="navbar-mobile-underline"></span></span></a><a href="/contact" class="navbar-mobile-cta" data-nav-close><span class="navbar-mobile-cta-text">Get A Quote »</span><span class="navbar-mobile-cta-cover"></span></a></div></div></div></header><script>
+(function() {
+  /* ── Guard: register global lifecycle listeners only once ────── */
+  if (!window.__navbarLifecycleRegistered) {
+    window.__navbarLifecycleRegistered = true;
+
+    document.addEventListener('astro:before-swap', function() {
+      var mm = document.getElementById('mobileMenu');
+      var hb = document.getElementById('hamburger');
+      if (mm && hb) {
+        mm.classList.remove('open');
+        mm.setAttribute('aria-hidden', 'true');
+        hb.classList.remove('hamburger-open');
+        hb.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('menu-open');
+      }
+    });
+
+    document.addEventListener('astro:page-load', function() {
+      var prev = window.__navbarCleanup;
+      if (prev) {
+        for (var i = 0; i < prev.length; i++) prev[i]();
+      }
+      window.__navbarCleanup = [];
+      window.__navbarIsInit = false;
+      init();
+    });
+
+    window.addEventListener('pageshow', function(e) {
+      if (e.persisted) {
+        window.__navbarIsInit = false;
+        init();
+      }
+    });
+  }
+
+  /* ── Initialization ─────────────────────────────────────────── */
+  function resetMenu(mm, hb) {
+    if (!mm || !hb) return;
+    mm.classList.remove('open');
+    mm.setAttribute('aria-hidden', 'true');
+    hb.classList.remove('hamburger-open');
+    hb.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('menu-open');
+    var toggles = mm.querySelectorAll('.navbar-mobile-toggle');
+    for (var t = 0; t < toggles.length; t++) {
+      var ch = toggles[t].querySelector('.navbar-mobile-chevron');
+      if (ch) ch.classList.remove('open');
+      var sm = toggles[t].nextElementSibling;
+      if (sm) sm.classList.remove('open');
+    }
+  }
+
+  function init() {
+    if (window.__navbarIsInit) return;
+    window.__navbarIsInit = true;
+
+    var prev = window.__navbarCleanup;
+    if (prev) {
+      for (var i = 0; i < prev.length; i++) prev[i]();
+    }
+    window.__navbarCleanup = [];
+    var cleanup = window.__navbarCleanup;
+
+    var navbar = document.getElementById('navbar');
+    var hamburger = document.getElementById('hamburger');
+    var mobileMenu = document.getElementById('mobileMenu');
+    if (!navbar || !hamburger || !mobileMenu) return;
+
+    resetMenu(mobileMenu, hamburger);
+
+    function updateNavbar() {
+      var isHome = window.location.pathname === '/';
+      if (window.scrollY > 20) {
+        navbar.classList.remove('transparent');
+        navbar.classList.add('scrolled');
+      } else if (isHome) {
+        navbar.classList.add('transparent');
+        navbar.classList.remove('scrolled');
+      } else {
+        navbar.classList.remove('transparent');
+        navbar.classList.add('scrolled');
+      }
+    }
+
+    updateNavbar();
+    window.addEventListener('scroll', updateNavbar, { passive: true });
+    cleanup.push(function() { window.removeEventListener('scroll', updateNavbar); });
+
+    function openMenu() {
+      mobileMenu.classList.add('open');
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      hamburger.classList.add('hamburger-open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('menu-open');
+    }
+
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      hamburger.classList.remove('hamburger-open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('menu-open');
+    }
+
+    function onHamburgerClick(e) {
+      e.stopPropagation();
+      if (mobileMenu.classList.contains('open')) { closeMenu(); } else { openMenu(); }
+    }
+    hamburger.addEventListener('click', onHamburgerClick);
+    cleanup.push(function() { hamburger.removeEventListener('click', onHamburgerClick); });
+
+    function onDocumentClick(e) {
+      var toggle = e.target.closest('.navbar-mobile-toggle');
+      if (toggle) {
+        e.stopPropagation();
+        var ch = toggle.querySelector('.navbar-mobile-chevron');
+        var sm = toggle.nextElementSibling;
+        if (ch) ch.classList.toggle('open');
+        if (sm) sm.classList.toggle('open');
+        return;
+      }
+      var closeTrigger = e.target.closest('[data-nav-close]');
+      if (closeTrigger && mobileMenu.classList.contains('open')) {
+        closeMenu();
+      }
+    }
+    document.addEventListener('click', onDocumentClick);
+    cleanup.push(function() { document.removeEventListener('click', onDocumentClick); });
+
+    function onKeydown(e) {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        closeMenu();
+      }
+    }
+    document.addEventListener('keydown', onKeydown);
+    cleanup.push(function() { document.removeEventListener('keydown', onKeydown); });
+  }
+
+  init();
+})();
+</script><main><div class="sv-hero"><div class="sv-hero-image-wrap"><img src="/assets/image/UIUX/background.jpg" alt="UI/UX Design and Engineering" class="sv-hero-image" style="animation: heroBgZoom 2s ease-out forwards;"></div><div class="sv-hero-overlay"></div><div class="hero-dot-overlay"></div><div class="sv-hero-content"><h1 class="sv-hero-title hero-title-animate">UI/UX Design and Engineering<span class="sv-hero-underline hero-underline-animate"></span></h1><p class="sv-hero-breadcrumb hero-breadcrumb-animate"><a href="/">Home</a> <span class="sv-sep">»</span> <span class="sv-current">UI/UX Design and Engineering</span></p></div></div><section class="sv-intro"><div class="sv-intro-container"><div class="reveal-left"><p class="sv-intro-subtitle sv-intro-subtitle-mt">UI/UX Design and Engineering</p><h2 class="sv-intro-heading">Building Engaging, Scalable Interfaces</h2><p class="sv-intro-text">UI/UX design development is a comprehensive process that involves multiple stages from early research and ideation to interface design and final technical preparation for implementation.</p><p class="sv-intro-text">Designing effective UI/UX for both web and mobile apps requires tailoring core principles to fit device-specific behaviors and constraints, while maintaining brand consistency and seamless user journeys.</p><a href="/contact"><button class="sv-btn-primary">Get Started →</button></a></div><div class="reveal-right"><ul class="sv-checklist-list sv-checklist"><li class="sv-checklist-item-top"><svg class="sv-checklist-icon-blue" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><span>Adopt a user-centric approach</span></li><li class="sv-checklist-item-top"><svg class="sv-checklist-icon-blue" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><span>Improves customer satisfaction</span></li><li class="sv-checklist-item-top"><svg class="sv-checklist-icon-blue" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><span>Enhances product usability</span></li><li class="sv-checklist-item-top"><svg class="sv-checklist-icon-blue" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><span>Keeping navigation intuitive</span></li></ul></div></div></section><section class="sv-features"><div class="sv-features-container"><div class="sv-features-grid-5"><div class="sv-feature-card service-feature-card reveal"><div class="relative z-10"><svg class="sv-feature-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><h3 class="sv-feature-title">Information Architecture</h3><p class="sv-feature-desc">Logical content structure supports easy navigation and user understanding of where to find things quickly.</p></div></div><div class="sv-feature-card service-feature-card reveal" data-delay="100"><div class="relative z-10"><svg class="sv-feature-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg><h3 class="sv-feature-title">Convenience & Accessibility</h3><p class="sv-feature-desc">Ensure layouts and content are usable for all device sizes and accessible to every user, with legible content and functional layouts.</p></div></div><div class="sv-feature-card service-feature-card reveal" data-delay="200"><div class="relative z-10"><svg class="sv-feature-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect></svg><h3 class="sv-feature-title">Responsive Interaction Design</h3><p class="sv-feature-desc">Smooth transitions, touch-friendly elements, and actionable feedback help users feel in control.</p></div></div><div class="sv-feature-card service-feature-card reveal" data-delay="300"><div class="relative z-10"><svg class="sv-feature-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg><h3 class="sv-feature-title">Wireframing & Prototyping</h3><p class="sv-feature-desc">Early testing of site structure and workflows helps ensure the final experience matches user needs and expectations.</p></div></div><div class="sv-feature-card service-feature-card reveal" data-delay="400"><div class="relative z-10"><svg class="sv-feature-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><h3 class="sv-feature-title">Progressive Disclosure</h3><p class="sv-feature-desc">Reveal information or options as needed so the interface doesn't overwhelm first-time visitors.</p></div></div></div></div></section><section class="sv-faq"><div class="sv-faq-container"><div class="sv-gallery reveal-left"><div class="sv-gallery-item"><img src="/assets/image/UIUX/1 (2).webp" alt="Business Team collaborating" class="sv-gallery-img"></div><div class="sv-gallery-item"><img src="/assets/image/UIUX/1 (1).webp" alt="Designer working on laptop" class="sv-gallery-img"></div><div class="sv-stats-card"><h2 class="sv-stats-number">10+</h2><p class="sv-stats-label">Years of UI/UX Design Excellence</p></div></div><div class="reveal-right"><p class="sv-faq-subtitle">FAQs</p><h2 class="sv-faq-heading">UI/UX Design and Engineering</h2><div class="space-y-4" id="faqContainer"><div class="border rounded-lg bg-white shadow-sm overflow-hidden"><button class="w-full text-left p-4 font-semibold text-gray-900 flex justify-between items-center hover:text-blue-600 transition faq-btn" aria-expanded="true"><span>How does UI/UX Engineering improve software quality?</span><span class="faq-icon text-lg">−</span></button><div class="faq-answer open"><p class="p-4 text-gray-600 border-t">By bridging design and development, it reduces rework, ensures consistency across platforms, enhances performance, and creates cohesive experiences that delight users.</p></div></div><div class="border rounded-lg bg-white shadow-sm overflow-hidden"><button class="w-full text-left p-4 font-semibold text-gray-900 flex justify-between items-center hover:text-blue-600 transition faq-btn" aria-expanded="false"><span>Can you help with UI/UX for both web and mobile custom software?</span><span class="faq-icon text-lg">+</span></button><div class="faq-answer "><p class="p-4 text-gray-600 border-t">Absolutely. Our UI/UX engineers specialize in creating responsive web apps and native or hybrid mobile apps that deliver consistent, engaging experiences across devices.</p></div></div><div class="border rounded-lg bg-white shadow-sm overflow-hidden"><button class="w-full text-left p-4 font-semibold text-gray-900 flex justify-between items-center hover:text-blue-600 transition faq-btn" aria-expanded="false"><span>Can UI/UX Engineering adapt to changing user requirements?</span><span class="faq-icon text-lg">+</span></button><div class="faq-answer "><p class="p-4 text-gray-600 border-t">Yes, our agile approach allows iterative design and development cycles, ensuring the product evolves based on continuous user feedback and market trends.</p></div></div><div class="border rounded-lg bg-white shadow-sm overflow-hidden"><button class="w-full text-left p-4 font-semibold text-gray-900 flex justify-between items-center hover:text-blue-600 transition faq-btn" aria-expanded="false"><span>What is UI/UX Engineering in software development?</span><span class="faq-icon text-lg">+</span></button><div class="faq-answer "><p class="p-4 text-gray-600 border-t">UI/UX Engineering combines user interface design with technical implementation to create software products that are not only visually appealing but also highly usable, efficient, and aligned with user needs.</p></div></div></div><script type="module">(function(){document.documentElement.hasAttribute(`data-faq-dropdown-loaded`)||(document.documentElement.setAttribute(`data-faq-dropdown-loaded`,``),document.addEventListener(`click`,e=>{let t=e.target.closest(`.faq-btn`);if(!t)return;let n=t.closest(`.border.rounded-lg`);if(!n)return;let r=n.closest(`#faqContainer`);if(!r)return;let i=t.getAttribute(`aria-expanded`)===`true`;if(r.querySelectorAll(`.border.rounded-lg`).forEach(e=>{e.querySelector(`.faq-btn`).setAttribute(`aria-expanded`,`false`);let t=e.querySelector(`.faq-answer`);t&&t.classList.remove(`open`);let n=e.querySelector(`.faq-icon`);n&&(n.textContent=`+`)}),!i){t.setAttribute(`aria-expanded`,`true`);let e=n.querySelector(`.faq-answer`);e&&e.classList.add(`open`);let r=t.querySelector(`.faq-icon`);r&&(r.textContent=`−`)}}))})();</script></div></div></section></main><footer class="relative overflow-hidden bg-black text-gray-300 flex flex-col justify-center"><div class="flex flex-col md:flex-row flex-wrap gap-12 md:gap-4 justify-between container py-14 mx-auto"><div class="flex-1 reveal-left"><a href="/"><img src="/assets/icons/logo.png" alt="Apploom Technologies" class="object-contain" style="height: 120px; width: auto;"></a><p class="text-sm leading-relaxed text-gray-400 mt-4">Apploom Technologies is a software development company delivering tailored digital solutions – from web & mobile apps to ERP systems and real-time analytics platforms – empowering businesses to scale faster and smarter.</p><div class="flex space-x-4 mt-6"><a href="https://www.facebook.com/share/17Vo1krVH7/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="w-12 h-12 flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg social-icon" aria-label="Facebook"><svg width="18" height="18" data-icon="mdi:facebook"><symbol id="ai:mdi:facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.04c-5.5 0-10 4.49-10 10.02c0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89c1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02"/></symbol><use href="#ai:mdi:facebook"></use></svg></a><a href="https://www.instagram.com/apploom_tech" target="_blank" rel="noopener noreferrer" class="w-12 h-12 flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg social-icon" aria-label="Instagram"><svg width="18" height="18" data-icon="mdi:instagram"><symbol id="ai:mdi:instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5a5 5 0 0 1-5 5a5 5 0 0 1-5-5a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3"/></symbol><use href="#ai:mdi:instagram"></use></svg></a><a href="https://www.linkedin.com/company/apploom-tech" target="_blank" rel="noopener noreferrer" class="w-12 h-12 flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg social-icon" aria-label="LinkedIn"><svg width="18" height="18" data-icon="mdi:linkedin"><symbol id="ai:mdi:linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z"/></symbol><use href="#ai:mdi:linkedin"></use></svg></a></div></div><div class="flex-1" data-delay="200"><h3 class="mb-4 text-white font-semibold text-lg">Quick Links</h3><div class="grid md:grid-cols-2 ml-4 gap-4 text-sm"><div><ul class="space-y-2"><li class="footer-link-item"><a href="/services/ui-ux-design-and-engineering" class="hover:text-blue-400 transition-colors duration-200 footer-link">UI/UX Design and Engineering</a></li><li class="footer-link-item"><a href="/services/custom-web-development" class="hover:text-blue-400 transition-colors duration-200 footer-link">Custom Web Development</a></li><li class="footer-link-item"><a href="/services/mobile-app-development" class="hover:text-blue-400 transition-colors duration-200 footer-link">Mobile App Development</a></li><li class="footer-link-item"><a href="/services/e-commerce-Development" class="hover:text-blue-400 transition-colors duration-200 footer-link">Website & E-commerce Development</a></li><li class="footer-link-item"><a href="/services/custom-cms-development" class="hover:text-blue-400 transition-colors duration-200 footer-link">Custom CMS Development</a></li><li class="footer-link-item"><a href="/services/erp-solutions" class="hover:text-blue-400 transition-colors duration-200 footer-link">ERP Solutions</a></li><li class="footer-link-item"><a href="/services/tech-consulting" class="hover:text-blue-400 transition-colors duration-200 footer-link">Tech Consultant</a></li><li class="footer-link-item"><a href="/services/automation" class="hover:text-blue-400 transition-colors duration-200 footer-link">Automation</a></li></ul></div><div><ul class="space-y-2"><li class="footer-link-item"><a href="/aboutus" class="hover:text-blue-400 transition-colors duration-200 footer-link">About Us</a></li><li class="footer-link-item"><a href="/our-works" class="hover:text-blue-400 transition-colors duration-200 footer-link">Our works</a></li><li class="footer-link-item"><a href="/contact" class="hover:text-blue-400 transition-colors duration-200 footer-link">Contact</a></li></ul></div></div></div><div class="flex-1" data-delay="400"><div class="bg-[#111] rounded-xl border border-gray-700 p-6 shadow-lg backdrop-blur-md hover:shadow-blue-500/50 transition"><h3 class="text-lg font-semibold mb-2 text-white">Stay in the Loop</h3><p class="text-sm text-gray-400 mb-4">Subscribe to receive product updates, insights, and industry news.</p><form class="space-y-3" onsubmit="return false;"><input type="email" placeholder="Enter email" class="w-full px-4 py-2 bg-black/60 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm text-gray-200 placeholder-gray-500 subscribe-input" required><button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-cyan-400 hover:opacity-90 text-white py-2 rounded-full font-medium transition-all duration-300 subscribe-btn">Subscribe »</button></form></div></div></div><div class="w-full border-t border-gray-900 mt-8 py-6 text-center text-sm text-gray-500">&copy; <span id="currentYear">2026</span> Apploom Technologies. All rights reserved.</div></footer><script type="module">(function(){if(document.documentElement.hasAttribute(`data-footer-loaded`))return;document.documentElement.setAttribute(`data-footer-loaded`,``);let e=document.getElementById(`currentYear`);e&&(e.textContent=String(new Date().getFullYear()))})();</script></body></html><script type="module">document.documentElement.classList.add(`js-enabled`);</script><script type="module" src="/_astro/ui-ux-design-and-engineering.astro_astro_type_script_index_0_lang.Bjg3_-pG.js"></script>

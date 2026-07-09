@@ -1,0 +1,61 @@
+---
+import '../styles/home.css';
+
+const slides = [
+  {
+    image: '/assets/image/homepage/home3.webp',
+    tagline: 'Apploom Technologies',
+    heading: 'Custom ',
+    highlight: '-Application Development',
+    description: 'From concept to launch, we deliver apps built to dominate the digital space.',
+  },
+  {
+    image: '/assets/image/homepage/home2.webp',
+    tagline: 'Apploom Technologies',
+    heading: 'Smart ',
+    highlight: '-Software Product Development ',
+    description: 'Powerful ideas deserve powerful execution—and that\'s what we deliver.',
+  },
+  {
+    image: '/assets/image/homepage/home1.webp',
+    tagline: 'Apploom Technologies',
+    heading: 'Powerful',
+    highlight: ' E-commerce Website ',
+    description: 'Ignite Your Online Business—Code That Works as Hard as You Do',
+  },
+];
+---
+
+<section class="hero-section">
+    <div class="hero-container container">
+    <div class="hero-mobile-overlay"></div>
+    <div class="hero-content-side" id="heroTextContainer">
+      {slides.map((slide, i) => (
+        <div class="hero-slide" data-slide={i} style={{ display: i === 0 ? 'block' : 'none' }}>
+          <h1 class="hero-heading">
+            {slide.heading}
+            <span class="hero-highlight">{slide.highlight}</span>
+          </h1>
+          <p class="hero-desc">{slide.description}</p>
+          <div class="hero-actions">
+            <a href="/contact" class="hero-btn-primary">
+              <span>Get a Proposal »</span>
+            </a>
+            <a href="/our-works" class="hero-btn-outline">Our Work »</a>
+          </div>
+        </div>
+      ))}
+    </div>
+    <div class="hero-image-side" id="heroImageContainer">
+      {slides.map((slide, i) => (
+        <img src={slide.image} alt="Slide" class="hero-bg-image" data-slide={i} style={{ opacity: i === 0 ? 1 : 0 }} />
+      ))}
+      <div class="hero-gradient-overlay"></div>
+      <div class="hero-dot-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/hero-slider.js';
+</script>

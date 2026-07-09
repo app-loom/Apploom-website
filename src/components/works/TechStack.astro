@@ -1,0 +1,14 @@
+---
+import TechIcon from './TechIcon.astro';
+
+const { techs } = Astro.props;
+---
+
+<div class="works-tech-list">
+  {techs.map((t) => (
+    <span class="works-tech-pill">
+      <TechIcon tech={t} />
+      <span class="works-tech-pill-label">{t}</span>
+    </span>
+  ))}
+</div>

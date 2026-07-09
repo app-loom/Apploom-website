@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>About Us - Apploom Technologies</title><meta name="description" content="Learn about Apploom Technologies - our vision, mission, and team of expert technologists."><link rel="icon" href="/favicon.ico"><link rel="sitemap" href="/sitemap.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/_astro/aboutus.Bdoona_P.css"><link rel="stylesheet" href="/_astro/SiteLayout.Cr0K4R-W.css"></head><body><header class="navbar scrolled" id="navbar"><div class="navbar-container"><div class="navbar-logo"><a href="/"><img src="/assets/icons/logo.png" alt="Company Logo"></a></div><nav class="navbar-desktop"><a href="/" class="navbar-link" style="animation-delay: 0.3s"><span>Home</span><span class="navbar-underline"></span></a><div class="dropdown-wrapper"><div class="dropdown-trigger"><span>Services ▾</span><span class="underline-bar"></span></div><div class="dropdown-menu"><ul class="dropdown-list"><li class="dropdown-li"><a href="/services/ui-ux-design-and-engineering" class="dropdown-item">UI/UX Design and Engineering</a></li><li class="dropdown-li"><a href="/services/custom-web-development" class="dropdown-item">Custom Web Development</a></li><li class="dropdown-li"><a href="/services/mobile-app-development" class="dropdown-item">Mobile App Development</a></li><li class="dropdown-li"><a href="/services/e-commerce-Development" class="dropdown-item">Website &amp; E-commerce Development</a></li><li class="dropdown-li"><a href="/services/custom-cms-development" class="dropdown-item">Custom CMS Development</a></li><li class="dropdown-li"><a href="/services/erp-solutions" class="dropdown-item">ERP Solutions</a></li><li class="dropdown-li"><a href="/services/tech-consulting" class="dropdown-item">Tech Consultant</a></li><li class="dropdown-li"><a href="/services/automation" class="dropdown-item">Automation</a></li></ul></div></div><a href="/our-works" class="navbar-link" style="animation-delay: 0.5s"><span>Our Works</span><span class="navbar-underline"></span></a><a href="/aboutus" class="navbar-link" style="animation-delay: 0.6000000000000001s"><span>About Us</span><span class="navbar-underline"></span></a><a href="/contact" class="navbar-link" style="animation-delay: 0.7s"><span>Contact</span><span class="navbar-underline"></span></a></nav><div class="navbar-cta-wrapper"><a href="/contact" class="navbar-cta-btn" id="navbarCta"><span class="navbar-cta-text">Get A Quote »</span><span class="navbar-cta-cover"></span></a></div><button class="navbar-hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileMenu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line class="hamburger-line hamburger-line-top" x1="3" y1="6" x2="21" y2="6"></line><line class="hamburger-line hamburger-line-middle" x1="3" y1="12" x2="21" y2="12"></line><line class="hamburger-line hamburger-line-bottom" x1="3" y1="18" x2="21" y2="18"></line></svg></button></div><div class="navbar-mobile" id="mobileMenu" aria-hidden="true"><div class="navbar-mobile-backdrop" data-nav-close></div><div class="navbar-mobile-panel"><div class="navbar-mobile-inner"><a href="/" class="navbar-mobile-link" data-nav-close><span class="navbar-mobile-link-text">Home<span class="navbar-mobile-underline"></span></span></a><div class="navbar-mobile-group"><button class="navbar-mobile-toggle"><span class="navbar-mobile-toggle-text"><span>Services</span><span class="navbar-mobile-toggle-underline"></span></span><svg class="navbar-mobile-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div class="navbar-mobile-submenu"><a href="/services/ui-ux-design-and-engineering" class="navbar-mobile-sublink" data-nav-close>UI/UX Design and Engineering</a><a href="/services/custom-web-development" class="navbar-mobile-sublink" data-nav-close>Custom Web Development</a><a href="/services/mobile-app-development" class="navbar-mobile-sublink" data-nav-close>Mobile App Development</a><a href="/services/e-commerce-Development" class="navbar-mobile-sublink" data-nav-close>Website &amp; E-commerce Development</a><a href="/services/custom-cms-development" class="navbar-mobile-sublink" data-nav-close>Custom CMS Development</a><a href="/services/erp-solutions" class="navbar-mobile-sublink" data-nav-close>ERP Solutions</a><a href="/services/tech-consulting" class="navbar-mobile-sublink" data-nav-close>Tech Consultant</a><a href="/services/automation" class="navbar-mobile-sublink" data-nav-close>Automation</a></div></div><a href="/our-works" class="navbar-mobile-link" data-nav-close><span class="navbar-mobile-link-text">Our Works<span class="navbar-mobile-underline"></span></span></a><a href="/aboutus" class="navbar-mobile-link" data-nav-close><span class="navbar-mobile-link-text">About Us<span class="navbar-mobile-underline"></span></span></a><a href="/contact" class="navbar-mobile-link" data-nav-close><span class="navbar-mobile-link-text">Contact<span class="navbar-mobile-underline"></span></span></a><a href="/contact" class="navbar-mobile-cta" data-nav-close><span class="navbar-mobile-cta-text">Get A Quote »</span><span class="navbar-mobile-cta-cover"></span></a></div></div></div></header><script>
+(function() {
+  /* ── Guard: register global lifecycle listeners only once ────── */
+  if (!window.__navbarLifecycleRegistered) {
+    window.__navbarLifecycleRegistered = true;
+
+    document.addEventListener('astro:before-swap', function() {
+      var mm = document.getElementById('mobileMenu');
+      var hb = document.getElementById('hamburger');
+      if (mm && hb) {
+        mm.classList.remove('open');
+        mm.setAttribute('aria-hidden', 'true');
+        hb.classList.remove('hamburger-open');
+        hb.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('menu-open');
+      }
+    });
+
+    document.addEventListener('astro:page-load', function() {
+      var prev = window.__navbarCleanup;
+      if (prev) {
+        for (var i = 0; i < prev.length; i++) prev[i]();
+      }
+      window.__navbarCleanup = [];
+      window.__navbarIsInit = false;
+      init();
+    });
+
+    window.addEventListener('pageshow', function(e) {
+      if (e.persisted) {
+        window.__navbarIsInit = false;
+        init();
+      }
+    });
+  }
+
+  /* ── Initialization ─────────────────────────────────────────── */
+  function resetMenu(mm, hb) {
+    if (!mm || !hb) return;
+    mm.classList.remove('open');
+    mm.setAttribute('aria-hidden', 'true');
+    hb.classList.remove('hamburger-open');
+    hb.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('menu-open');
+    var toggles = mm.querySelectorAll('.navbar-mobile-toggle');
+    for (var t = 0; t < toggles.length; t++) {
+      var ch = toggles[t].querySelector('.navbar-mobile-chevron');
+      if (ch) ch.classList.remove('open');
+      var sm = toggles[t].nextElementSibling;
+      if (sm) sm.classList.remove('open');
+    }
+  }
+
+  function init() {
+    if (window.__navbarIsInit) return;
+    window.__navbarIsInit = true;
+
+    var prev = window.__navbarCleanup;
+    if (prev) {
+      for (var i = 0; i < prev.length; i++) prev[i]();
+    }
+    window.__navbarCleanup = [];
+    var cleanup = window.__navbarCleanup;
+
+    var navbar = document.getElementById('navbar');
+    var hamburger = document.getElementById('hamburger');
+    var mobileMenu = document.getElementById('mobileMenu');
+    if (!navbar || !hamburger || !mobileMenu) return;
+
+    resetMenu(mobileMenu, hamburger);
+
+    function updateNavbar() {
+      var isHome = window.location.pathname === '/';
+      if (window.scrollY > 20) {
+        navbar.classList.remove('transparent');
+        navbar.classList.add('scrolled');
+      } else if (isHome) {
+        navbar.classList.add('transparent');
+        navbar.classList.remove('scrolled');
+      } else {
+        navbar.classList.remove('transparent');
+        navbar.classList.add('scrolled');
+      }
+    }
+
+    updateNavbar();
+    window.addEventListener('scroll', updateNavbar, { passive: true });
+    cleanup.push(function() { window.removeEventListener('scroll', updateNavbar); });
+
+    function openMenu() {
+      mobileMenu.classList.add('open');
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      hamburger.classList.add('hamburger-open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('menu-open');
+    }
+
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      hamburger.classList.remove('hamburger-open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('menu-open');
+    }
+
+    function onHamburgerClick(e) {
+      e.stopPropagation();
+      if (mobileMenu.classList.contains('open')) { closeMenu(); } else { openMenu(); }
+    }
+    hamburger.addEventListener('click', onHamburgerClick);
+    cleanup.push(function() { hamburger.removeEventListener('click', onHamburgerClick); });
+
+    function onDocumentClick(e) {
+      var toggle = e.target.closest('.navbar-mobile-toggle');
+      if (toggle) {
+        e.stopPropagation();
+        var ch = toggle.querySelector('.navbar-mobile-chevron');
+        var sm = toggle.nextElementSibling;
+        if (ch) ch.classList.toggle('open');
+        if (sm) sm.classList.toggle('open');
+        return;
+      }
+      var closeTrigger = e.target.closest('[data-nav-close]');
+      if (closeTrigger && mobileMenu.classList.contains('open')) {
+        closeMenu();
+      }
+    }
+    document.addEventListener('click', onDocumentClick);
+    cleanup.push(function() { document.removeEventListener('click', onDocumentClick); });
+
+    function onKeydown(e) {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        closeMenu();
+      }
+    }
+    document.addEventListener('keydown', onKeydown);
+    cleanup.push(function() { document.removeEventListener('keydown', onKeydown); });
+  }
+
+  init();
+})();
+</script><div class="about-hero"><div class="about-hero-image-wrap"><img src="/assets/image/aboutpage/abous.jpg" alt="About Us" class="about-hero-image about-hero-image-zoom"><div class="about-hero-overlay"></div><div class="hero-dot-overlay"></div></div><div class="about-hero-content"><h1 class="about-hero-title">About US<span class="about-hero-underline"></span></h1><p class="about-hero-breadcrumb"><a href="/">Home</a><span class="sep"> » </span><span class="current">About US</span></p></div></div><section class="about-section"><div class="about-container about-grid-2col"><div class="reveal"><p class="about-subtitle"><span class="about-subtitle-line"></span> What We Do</p><h2 class="about-heading">Empowering Enterprises with <br><span class="about-heading-gradient">Innovative Digital Solutions</span></h2><p class="about-description">At Apploom Technologies Private Limited, we specialize in building intelligent, scalable, and future-ready digital platforms. From custom CMS and ERP systems to AI-powered apps and cloud-native solutions, we help businesses embrace innovation with confidence.</p><div class="about-features"><div class="about-feature-card"><span class="about-card-shine"></span><div class="about-card-content"><div class="about-feature-icon">⚡</div><h3 class="about-feature-title">AI-Driven Innovation</h3><p class="about-feature-text">Leverage AI and data analytics to drive smarter decisions and automated workflows.</p></div></div><div class="about-feature-card"><span class="about-card-shine"></span><div class="about-card-content"><div class="about-feature-icon">🛠</div><h3 class="about-feature-title">Tailored Enterprise Systems</h3><p class="about-feature-text">We design secure, scalable systems to suit diverse business processes and operations.</p></div></div></div><a href="/contact" class="about-btn">Explore Our Services »</a></div><div class="about-images reveal-right"><div class="about-image-wrap about-image-mb"><img src="/assets/image/aboutpage/about1.webp" alt="Web Experience"><span class="about-image-shine"></span></div><div class="about-image-badge"><span class="about-badge-number"><span data-counter="11" data-suffix="">0</span></span><span class="about-badge-label">Years Of Experience</span></div><div class="about-image-wrap about-image-wrap-selfend"><img src="/assets/image/aboutpage/about2.webp" alt="Laptop Work"><span class="about-image-shine"></span></div></div></div></section><section class="about-section"><div class="about-container"><div class="about-stats-grid"><div class="about-stat-card reveal"><span class="about-stat-shine"></span><div class="about-card-content"><p class="about-stat-value"><span data-counter="75" data-suffix="">0</span></p><p class="about-stat-label">Enterprise Clients</p></div></div><div class="about-stat-card reveal"><span class="about-stat-shine"></span><div class="about-card-content"><p class="about-stat-value"><span data-counter="124" data-suffix="">0</span></p><p class="about-stat-label">Custom Solutions</p></div></div><div class="about-stat-card reveal"><span class="about-stat-shine"></span><div class="about-card-content"><p class="about-stat-value"><span data-counter="35" data-suffix="">0</span></p><p class="about-stat-label">AI Integrations</p></div></div><div class="about-stat-card reveal"><span class="about-stat-shine"></span><div class="about-card-content"><p class="about-stat-value"><span data-counter="11" data-suffix="">0</span></p><p class="about-stat-label">Years Expertise</p></div></div></div></div></section><section class="about-section"><div class="about-container about-bottom-grid"><div class="reveal"><div class="about-image-wrap about-image-wrap-rounded"><img src="/assets/image/aboutpage/about3.webp" alt="Team Work"><span class="about-image-shine"></span></div></div><div class="reveal-right"><h2 class="about-bottom-heading">Transforming businesses with<span class="about-heading-gradient">intelligent digital systems</span>for over a decade.</h2><ul class="about-bottom-list"><li class="about-bottom-item">✔️ Enterprise-grade web and mobile apps</li><li class="about-bottom-item">✔️ AI and machine learning integrations</li><li class="about-bottom-item">✔️ Robust cloud infrastructure</li><li class="about-bottom-item">✔️ Data-driven dashboards</li><li class="about-bottom-item">✔️ High availability & scalability</li><li class="about-bottom-item">✔️ End-to-end support & maintenance</li></ul></div></div></section><footer class="relative overflow-hidden bg-black text-gray-300 flex flex-col justify-center"><div class="flex flex-col md:flex-row flex-wrap gap-12 md:gap-4 justify-between container py-14 mx-auto"><div class="flex-1 reveal-left"><a href="/"><img src="/assets/icons/logo.png" alt="Apploom Technologies" class="object-contain" style="height: 120px; width: auto;"></a><p class="text-sm leading-relaxed text-gray-400 mt-4">Apploom Technologies is a software development company delivering tailored digital solutions – from web & mobile apps to ERP systems and real-time analytics platforms – empowering businesses to scale faster and smarter.</p><div class="flex space-x-4 mt-6"><a href="https://www.facebook.com/share/17Vo1krVH7/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="w-12 h-12 flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg social-icon" aria-label="Facebook"><svg width="18" height="18" data-icon="mdi:facebook"><symbol id="ai:mdi:facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.04c-5.5 0-10 4.49-10 10.02c0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89c1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02"/></symbol><use href="#ai:mdi:facebook"></use></svg></a><a href="https://www.instagram.com/apploom_tech" target="_blank" rel="noopener noreferrer" class="w-12 h-12 flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg social-icon" aria-label="Instagram"><svg width="18" height="18" data-icon="mdi:instagram"><symbol id="ai:mdi:instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8A1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5a5 5 0 0 1-5 5a5 5 0 0 1-5-5a5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3a3 3 0 0 0 3 3a3 3 0 0 0 3-3a3 3 0 0 0-3-3"/></symbol><use href="#ai:mdi:instagram"></use></svg></a><a href="https://www.linkedin.com/company/apploom-tech" target="_blank" rel="noopener noreferrer" class="w-12 h-12 flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg social-icon" aria-label="LinkedIn"><svg width="18" height="18" data-icon="mdi:linkedin"><symbol id="ai:mdi:linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93zM6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37z"/></symbol><use href="#ai:mdi:linkedin"></use></svg></a></div></div><div class="flex-1" data-delay="200"><h3 class="mb-4 text-white font-semibold text-lg">Quick Links</h3><div class="grid md:grid-cols-2 ml-4 gap-4 text-sm"><div><ul class="space-y-2"><li class="footer-link-item"><a href="/services/ui-ux-design-and-engineering" class="hover:text-blue-400 transition-colors duration-200 footer-link">UI/UX Design and Engineering</a></li><li class="footer-link-item"><a href="/services/custom-web-development" class="hover:text-blue-400 transition-colors duration-200 footer-link">Custom Web Development</a></li><li class="footer-link-item"><a href="/services/mobile-app-development" class="hover:text-blue-400 transition-colors duration-200 footer-link">Mobile App Development</a></li><li class="footer-link-item"><a href="/services/e-commerce-Development" class="hover:text-blue-400 transition-colors duration-200 footer-link">Website & E-commerce Development</a></li><li class="footer-link-item"><a href="/services/custom-cms-development" class="hover:text-blue-400 transition-colors duration-200 footer-link">Custom CMS Development</a></li><li class="footer-link-item"><a href="/services/erp-solutions" class="hover:text-blue-400 transition-colors duration-200 footer-link">ERP Solutions</a></li><li class="footer-link-item"><a href="/services/tech-consulting" class="hover:text-blue-400 transition-colors duration-200 footer-link">Tech Consultant</a></li><li class="footer-link-item"><a href="/services/automation" class="hover:text-blue-400 transition-colors duration-200 footer-link">Automation</a></li></ul></div><div><ul class="space-y-2"><li class="footer-link-item"><a href="/aboutus" class="hover:text-blue-400 transition-colors duration-200 footer-link">About Us</a></li><li class="footer-link-item"><a href="/our-works" class="hover:text-blue-400 transition-colors duration-200 footer-link">Our works</a></li><li class="footer-link-item"><a href="/contact" class="hover:text-blue-400 transition-colors duration-200 footer-link">Contact</a></li></ul></div></div></div><div class="flex-1" data-delay="400"><div class="bg-[#111] rounded-xl border border-gray-700 p-6 shadow-lg backdrop-blur-md hover:shadow-blue-500/50 transition"><h3 class="text-lg font-semibold mb-2 text-white">Stay in the Loop</h3><p class="text-sm text-gray-400 mb-4">Subscribe to receive product updates, insights, and industry news.</p><form class="space-y-3" onsubmit="return false;"><input type="email" placeholder="Enter email" class="w-full px-4 py-2 bg-black/60 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm text-gray-200 placeholder-gray-500 subscribe-input" required><button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-cyan-400 hover:opacity-90 text-white py-2 rounded-full font-medium transition-all duration-300 subscribe-btn">Subscribe »</button></form></div></div></div><div class="w-full border-t border-gray-900 mt-8 py-6 text-center text-sm text-gray-500">&copy; <span id="currentYear">2026</span> Apploom Technologies. All rights reserved.</div></footer><script type="module">(function(){if(document.documentElement.hasAttribute(`data-footer-loaded`))return;document.documentElement.setAttribute(`data-footer-loaded`,``);let e=document.getElementById(`currentYear`);e&&(e.textContent=String(new Date().getFullYear()))})();</script></body></html><script type="module">document.documentElement.classList.add(`js-enabled`);</script><script type="module" src="/_astro/aboutus.astro_astro_type_script_index_0_lang.DNkYX0RC.js"></script>

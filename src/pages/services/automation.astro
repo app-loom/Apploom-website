@@ -1,0 +1,142 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import FaqDropdown from '../../components/FaqDropdown.astro';
+import '../../styles/contact.css';
+import '../../styles/services.css';
+
+const faqs = [
+  { question: 'What is AI integration and why does it matter?', answer: 'AI integration allows businesses to embed artificial intelligence into their existing systems to automate tasks, enhance decision-making, and improve customer experiences.' },
+  { question: 'Can AI be integrated with my existing software?', answer: 'Yes! We integrate AI models into CRMs, ERPs, mobile apps, and websites without disrupting your existing workflows.' },
+  { question: 'What types of AI solutions do you provide?', answer: 'We provide AI chatbots, predictive analytics, image recognition, natural language processing (NLP), and automation tools.' },
+  { question: 'Is AI integration secure?', answer: 'Absolutely. We implement strict data privacy measures, encryption, and compliance standards to ensure secure AI deployment.' },
+];
+---
+
+<SiteLayout title="Automation Services - Apploom Technologies" description="Business process automation, custom software automation, and IT infrastructure automation services to streamline your operations.">
+  <main>
+    <div class="sv-hero">
+      <div class="sv-hero-image-wrap">
+        <img src="/assets/image/automaction/background.jpg" alt="Automation" class="sv-hero-image" style="animation: heroBgZoom 2s ease-out forwards;" />
+      </div>
+      <div class="sv-hero-overlay"></div>
+      <div class="hero-dot-overlay"></div>
+
+      <div class="sv-hero-content">
+        <h1 class="sv-hero-title hero-title-animate">
+          Automation
+          <span class="sv-hero-underline hero-underline-animate"></span>
+        </h1>
+        <p class="sv-hero-breadcrumb hero-breadcrumb-animate">
+          <a href="/">Home</a>{' '}
+          <span class="sv-sep">»</span>{' '}
+          <span class="sv-current">Automation</span>
+        </p>
+      </div>
+    </div>
+
+    <section class="sv-intro">
+      <div class="sv-intro-container">
+        <div class="reveal-left">
+          <h2 class="sv-intro-heading">Automation</h2>
+          <p class="sv-intro-text">Manual processes slow down growth and increase errors. Our System Software Automation solutions help businesses streamline operations, reduce costs, and improve efficiency by automating repetitive tasks with smart technology.</p>
+          <p class="sv-intro-text">Software automation helps businesses save time and reduce errors by replacing repetitive manual tasks with smart, efficient systems. From workflow management to data processing, automation improves productivity, lowers costs, and lets teams focus on what matters most.</p>
+          <a href="/contact"><button class="sv-btn-primary">Get Started →</button></a>
+        </div>
+
+        <div class="reveal-right">
+          <ul class="sv-checklist-list sv-checklist">
+            <li class="sv-checklist-item">
+              <svg class="sv-checklist-icon-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <span>Saves time and reduces human error</span>
+            </li>
+            <li class="sv-checklist-item">
+              <svg class="sv-checklist-icon-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <span>Boosts productivity and efficiency</span>
+            </li>
+            <li class="sv-checklist-item">
+              <svg class="sv-checklist-icon-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <span>Enhances security and compliance</span>
+            </li>
+            <li class="sv-checklist-item">
+              <svg class="sv-checklist-icon-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <span>Scales with business growth</span>
+            </li>
+            <li class="sv-checklist-item">
+              <svg class="sv-checklist-icon-500" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              <span>Frees up teams to focus on innovation</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sv-features">
+      <div class="sv-features-container">
+        <div class="sv-features-grid-5">
+          <div class="sv-feature-card service-feature-card reveal">
+            <div class="relative z-10">
+              <svg class="sv-feature-icon sv-feature-icon-lg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+              <h3 class="sv-feature-title sv-feature-title-lg">Business Process Automation</h3>
+              <p class="sv-feature-desc">Automate workflows like approvals, reporting, and data management.</p>
+            </div>
+          </div>
+          <div class="sv-feature-card service-feature-card reveal" data-delay="100">
+            <div class="relative z-10">
+              <svg class="sv-feature-icon sv-feature-icon-lg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <h3 class="sv-feature-title sv-feature-title-lg">Custom Software Automation</h3>
+              <p class="sv-feature-desc">Tailored tools to handle industry-specific operations.</p>
+            </div>
+          </div>
+          <div class="sv-feature-card service-feature-card reveal" data-delay="200">
+            <div class="relative z-10">
+              <svg class="sv-feature-icon sv-feature-icon-lg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+              <h3 class="sv-feature-title sv-feature-title-lg">Integration Services</h3>
+              <p class="sv-feature-desc">Connect different systems (ERP, CRM, HR, Finance) to work seamlessly together.</p>
+            </div>
+          </div>
+          <div class="sv-feature-card service-feature-card reveal" data-delay="300">
+            <div class="relative z-10">
+              <svg class="sv-feature-icon sv-feature-icon-lg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
+              <h3 class="sv-feature-title sv-feature-title-lg">IT Infrastructure Automation</h3>
+              <p class="sv-feature-desc">Automate server, cloud, and network management for faster deployment.</p>
+            </div>
+          </div>
+          <div class="sv-feature-card service-feature-card reveal" data-delay="400">
+            <div class="relative z-10">
+              <svg class="sv-feature-icon sv-feature-icon-lg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <h3 class="sv-feature-title sv-feature-title-lg">Data & Report Automation</h3>
+              <p class="sv-feature-desc">Generate real-time insights without manual effort.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sv-faq">
+      <div class="sv-faq-container">
+        <div class="sv-gallery reveal-left">
+          <div class="sv-gallery-item">
+            <img src="/assets/image/automaction/1 (1).webp" alt="AI specialists working together" class="sv-gallery-img" />
+          </div>
+          <div class="sv-gallery-item">
+            <img src="/assets/image/automaction/1 (2).webp" alt="AI Integration Dashboard" class="sv-gallery-img" />
+          </div>
+          <div class="sv-stats-card">
+            <h2 class="sv-stats-number">50+</h2>
+            <p class="sv-stats-label">AI Integrations Delivered</p>
+          </div>
+        </div>
+
+        <div class="reveal-right">
+          <p class="sv-faq-subtitle">FAQs</p>
+          <h2 class="sv-faq-heading">Automation Questions Answered</h2>
+          <FaqDropdown faqs={faqs} />
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
+
+<script>
+  import '../../scripts/scroll-reveal.js';
+</script>

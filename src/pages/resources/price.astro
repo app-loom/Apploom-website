@@ -1,0 +1,310 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/contact.css';
+
+const pricingPlans = [
+  {
+    id: 1,
+    name: "Basic Plan",
+    features: [
+      "Landing Page (Up to 5 Sections)",
+      "Responsive HTML/CSS Development",
+      "SEO-Ready Design",
+      "Domain & Hosting Setup",
+      "Online support (24/7)",
+    ],
+    monthly: 24800,
+    yearly: 24800 * 12 * 0.9,
+  },
+  {
+    id: 2,
+    name: "Standard Plan",
+    features: [
+      "Up to 10 Pages Website",
+      "Custom Design + HTML/CSS",
+      "Basic SEO Setup",
+      "Domain & Hosting for 1 Year",
+      "24/7 Technical Support",
+    ],
+    monthly: 35200,
+    yearly: 35200 * 12 * 0.9,
+  },
+  {
+    id: 3,
+    name: "Gold Plan",
+    features: [
+      "Dynamic Website (Up to 15 Pages)",
+      "CMS Integration (WordPress or Custom)",
+      "Social Media Integration",
+      "Free SSL, Hosting & Domain",
+      "Priority Support",
+    ],
+    monthly: 58300,
+    yearly: 58300 * 12 * 0.9,
+  },
+  {
+    id: 4,
+    name: "Premium Plan",
+    features: [
+      "Full-stack Web App Development",
+      "Custom Admin Panel",
+      "Integrated Analytics & SEO",
+      "Hosting + Security + Uptime Monitoring",
+      "Dedicated Project Manager",
+    ],
+    monthly: 83400,
+    yearly: 83400 * 12 * 0.9,
+  },
+];
+---
+
+<SiteLayout title="Pricing - Apploom Technologies" description="Choose the right plan for your business. Flexible pricing for web development, mobile apps, and digital solutions.">
+  <main>
+    <section class="price-hero">
+      <div class="price-hero-bg">
+        <div class="backdrop" style="position:absolute;inset:0;z-index:1;"></div>
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,0.5);z-index:2;"></div>
+      </div>
+      <div class="page-hero-content" style="position:relative;z-index:3;">
+        <h1>Pricing Plans</h1>
+        <div class="page-hero-underline"></div>
+        <p>
+          <a href="/">Home</a>
+          <span style="color:#06b6d4;"> » </span>
+          <span style="color:#06b6d4;">Pricing</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="price-page" id="pricePage">
+      <div class="container">
+        <h2 class="price-section-title">Choose Your Perfect Pricing Package</h2>
+
+        <div class="price-toggle-wrapper">
+          <div class="price-toggle" id="priceToggle">
+            <span class="price-toggle-option active" data-period="monthly">Monthly</span>
+            <span class="price-toggle-option" data-period="yearly">Yearly</span>
+          </div>
+        </div>
+
+        <div class="price-grid" id="priceGrid">
+          {pricingPlans.map((plan) => (
+            <div class="price-card">
+              <h3 class="price-name">{plan.name}</h3>
+              <ul class="price-features">
+                {plan.features.map((f) => (
+                  <li><span class="price-bullet">•</span> {f}</li>
+                ))}
+              </ul>
+              <div class="price-amount">
+                <span class="price-value" data-monthly={`₹${plan.monthly.toLocaleString()}`} data-yearly={`₹${Math.round(plan.yearly).toLocaleString()}`}>₹{plan.monthly.toLocaleString()}</span>
+                <span class="price-period">/monthly</span>
+              </div>
+              <button class="price-cta">Choose Package</button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
+
+<style>
+  .price-hero {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    min-height: 420px;
+    margin-top: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .price-hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .price-page {
+    padding: 80px 0;
+    background: #f9fafb;
+    min-height: 100vh;
+  }
+
+  .price-section-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 32px;
+  }
+
+  .price-toggle-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 48px;
+  }
+
+  .price-toggle {
+    display: inline-flex;
+    background: #2563eb;
+    border-radius: 999px;
+    padding: 4px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .price-toggle-option {
+    padding: 10px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #fff;
+    transition: background 0.3s ease, color 0.3s ease;
+    cursor: pointer;
+  }
+
+  .price-toggle-option.active {
+    background: #fff;
+    color: #2563eb;
+  }
+
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .price-card {
+    position: relative;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 24px;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+  }
+
+  .price-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+  }
+
+  .price-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 150%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(59,130,246,0.04), transparent);
+    transform: skewX(-12deg) translateX(-100%);
+    transition: transform 0.8s ease;
+    pointer-events: none;
+  }
+
+  .price-card:hover::after {
+    transform: skewX(-12deg) translateX(100%);
+  }
+
+  .price-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .price-features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 32px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .price-features li {
+    font-size: 0.88rem;
+    color: #4b5563;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .price-bullet {
+    color: #2563eb;
+    font-weight: 700;
+  }
+
+  .price-amount {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .price-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #111827;
+  }
+
+  .price-period {
+    font-size: 0.9rem;
+    color: #6b7280;
+  }
+
+  .price-cta {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+  }
+
+  .price-cta:hover {
+    opacity: 0.9;
+  }
+
+  @media (max-width: 1024px) {
+    .price-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .price-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .price-hero {
+      height: 300px;
+      min-height: 300px;
+    }
+
+    .price-page {
+      padding: 48px 0;
+    }
+
+    .price-section-title {
+      font-size: 1.5rem;
+    }
+  }
+</style>
+
+<script>
+  import '../../scripts/pricing-toggle.js';
+</script>

@@ -1,0 +1,130 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import '../styles/about.css';
+
+const stats = [
+  { value: 75, label: 'Enterprise Clients' },
+  { value: 124, label: 'Custom Solutions' },
+  { value: 35, label: 'AI Integrations' },
+  { value: 11, label: 'Years Expertise' },
+];
+---
+
+<SiteLayout title="About Us - Apploom Technologies" description="Learn about Apploom Technologies - our vision, mission, and team of expert technologists.">
+  <div class="about-hero">
+    <div class="about-hero-image-wrap">
+      <img src="/assets/image/aboutpage/abous.jpg" alt="About Us" class="about-hero-image about-hero-image-zoom" />
+      <div class="about-hero-overlay"></div>
+      <div class="hero-dot-overlay"></div>
+    </div>
+    <div class="about-hero-content">
+      <h1 class="about-hero-title">
+        About US
+        <span class="about-hero-underline"></span>
+      </h1>
+      <p class="about-hero-breadcrumb">
+        <a href="/">Home</a>
+        <span class="sep"> » </span>
+        <span class="current">About US</span>
+      </p>
+    </div>
+  </div>
+
+  <section class="about-section">
+    <div class="about-container about-grid-2col">
+      <div class="reveal">
+        <p class="about-subtitle">
+          <span class="about-subtitle-line"></span> What We Do
+        </p>
+        <h2 class="about-heading">
+          Empowering Enterprises with <br />
+          <span class="about-heading-gradient">Innovative Digital Solutions</span>
+        </h2>
+        <p class="about-description">At Apploom Technologies Private Limited, we specialize in building intelligent, scalable, and future-ready digital platforms. From custom CMS and ERP systems to AI-powered apps and cloud-native solutions, we help businesses embrace innovation with confidence.</p>
+
+        <div class="about-features">
+          <div class="about-feature-card">
+            <span class="about-card-shine"></span>
+            <div class="about-card-content">
+              <div class="about-feature-icon">⚡</div>
+              <h3 class="about-feature-title">AI-Driven Innovation</h3>
+              <p class="about-feature-text">Leverage AI and data analytics to drive smarter decisions and automated workflows.</p>
+            </div>
+          </div>
+          <div class="about-feature-card">
+            <span class="about-card-shine"></span>
+            <div class="about-card-content">
+              <div class="about-feature-icon">🛠</div>
+              <h3 class="about-feature-title">Tailored Enterprise Systems</h3>
+              <p class="about-feature-text">We design secure, scalable systems to suit diverse business processes and operations.</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="/contact" class="about-btn">Explore Our Services »</a>
+      </div>
+
+      <div class="about-images reveal-right">
+        <div class="about-image-wrap about-image-mb">
+          <img src="/assets/image/aboutpage/about1.webp" alt="Web Experience" />
+          <span class="about-image-shine"></span>
+        </div>
+        <div class="about-image-badge">
+          <span class="about-badge-number"><span data-counter="11" data-suffix="">0</span></span>
+          <span class="about-badge-label">Years Of Experience</span>
+        </div>
+        <div class="about-image-wrap about-image-wrap-selfend">
+          <img src="/assets/image/aboutpage/about2.webp" alt="Laptop Work" />
+          <span class="about-image-shine"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="about-container">
+      <div class="about-stats-grid">
+        {stats.map((stat) => (
+          <div class="about-stat-card reveal">
+            <span class="about-stat-shine"></span>
+            <div class="about-card-content">
+              <p class="about-stat-value"><span data-counter={stat.value} data-suffix="">0</span></p>
+              <p class="about-stat-label">{stat.label}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="about-container about-bottom-grid">
+      <div class="reveal">
+        <div class="about-image-wrap about-image-wrap-rounded">
+          <img src="/assets/image/aboutpage/about3.webp" alt="Team Work" />
+          <span class="about-image-shine"></span>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <h2 class="about-bottom-heading">
+          Transforming businesses with
+          <span class="about-heading-gradient">intelligent digital systems</span>
+          for over a decade.
+        </h2>
+        <ul class="about-bottom-list">
+          <li class="about-bottom-item">✔️ Enterprise-grade web and mobile apps</li>
+          <li class="about-bottom-item">✔️ AI and machine learning integrations</li>
+          <li class="about-bottom-item">✔️ Robust cloud infrastructure</li>
+          <li class="about-bottom-item">✔️ Data-driven dashboards</li>
+          <li class="about-bottom-item">✔️ High availability & scalability</li>
+          <li class="about-bottom-item">✔️ End-to-end support & maintenance</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  import '../scripts/scroll-reveal.js';
+  import '../scripts/counters.js';
+</script>

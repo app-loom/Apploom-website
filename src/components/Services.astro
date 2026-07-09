@@ -1,0 +1,60 @@
+---
+import '../styles/home.css';
+
+const services = [
+  { icon: '/assets/icons/1.png', title: 'Custom Web & Mobile Apps Development', href: '/services/custom-web-development' },
+  { icon: '/assets/icons/2.png', title: 'CMS & ERP Development', href: '/services/custom-cms-development' },
+  { icon: '/assets/icons/3.png', title: 'Tech Consultant', href: '/services/tech-consulting' },
+  { icon: '/assets/icons/4.png', title: 'Product Design & User Experience', href: '/services/ui-ux-design-and-engineering#design' },
+  { icon: '/assets/icons/5.png', title: 'Website & E-commerce Development', href: '/services/e-commerce-Development' },
+  { icon: '/assets/icons/6.png', title: 'UI/UX Design and Engineering', href: '/services/ui-ux-design-and-engineering' },
+];
+---
+
+<section class="services-section">
+  <div class="container">
+    <div class="services-header">
+      <p class="services-subtitle">Core Capabilities</p>
+      <img src="/assets/image/ourcompany/line.png" class="absolute top-full w-50 sm:hidden mt-1" alt="underline" />
+      <img src="/assets/image/ourcompany/line.png" class="absolute top-full w-50 hidden sm:block mt-1 left-1/2 -translate-x-1/2" alt="underline" />
+    </div>
+    <h2 class="services-title">
+      What Apploom Offers for <br />
+      <span class="services-title-highlight">Your Digital Journey</span>
+    </h2>
+    <div class="services-grid-layout">
+      <div class="services-column">
+        {services.slice(0, 2).map((s, i) => (
+          <a href={s.href || '#'} class="services-card reveal" data-delay={i * 100}>
+            <img src={s.icon} alt={s.title} class="services-card-icon" />
+            <h3 class="services-card-title">{s.title}</h3>
+            <span class="services-card-link">Learn More →</span>
+          </a>
+        ))}
+      </div>
+      <div class="services-column-center">
+        <div class="services-video-wrapper">
+          <video src="/assets/image/homepage/core.mp4" autoplay loop muted playsinline aria-hidden="true"></video>
+        </div>
+      </div>
+      <div class="services-column">
+        {services.slice(2, 4).map((s, i) => (
+          <a href={s.href || '#'} class="services-card reveal" data-delay={(i + 2) * 100}>
+            <img src={s.icon} alt={s.title} class="services-card-icon" />
+            <h3 class="services-card-title">{s.title}</h3>
+            <span class="services-card-link">Learn More →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="services-bottom-row">
+      {services.slice(4).map((s, i) => (
+        <a href={s.href || '#'} class="services-card reveal" data-delay={(i + 4) * 100}>
+          <img src={s.icon} alt={s.title} class="services-card-icon" />
+          <h3 class="services-card-title">{s.title}</h3>
+          <span class="services-card-link">Learn More →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

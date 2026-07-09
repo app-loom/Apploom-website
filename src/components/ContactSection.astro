@@ -1,0 +1,58 @@
+---
+const clientLogos = Array.from({ length: 13 }, (_, i) => `/assets/icons/com_logos/logo${i + 1}.png`);
+---
+
+<section class="contact-section">
+  <div class="container contact-grid">
+    <div>
+      <h2 class="contact-heading">
+        Have any project on mind! <br />
+        feel free contact with us or <span class="contact-heading-highlight">say hello</span>
+      </h2>
+      <div class="contact-info">
+        <div class="contact-info-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="contact-info-icon"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <div>
+            <h4 class="contact-info-title">Location</h4>
+            <p class="contact-info-text">Muthamilaringar Kalaignar, Back Side, Mu Karunanidhi Arangam, 1st Floor, Vetri E-Square, New Bus Stand Rd, Thanjavur, Tamil Nadu 613005</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="contact-info-icon"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          <div>
+            <h4 class="contact-info-title">Email Address</h4>
+            <p class="contact-info-text">info@apploomtech.com</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="contact-info-icon"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          <div>
+            <h4 class="contact-info-title">Phone No</h4>
+            <p class="contact-info-text">+91 8903534074</p>
+            <p class="contact-info-text">+91-9787623574</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <h3 class="contact-form-title">Send us Message</h3>
+      <form class="contact-form" onsubmit="return false;">
+        <input type="text" name="name" placeholder="Full Name" class="contact-input" aria-label="Full Name" />
+        <input type="email" name="email" placeholder="Email Address" class="contact-input" aria-label="Email Address" />
+        <input type="text" name="website" placeholder="Website" class="contact-input" aria-label="Website" />
+        <textarea name="message" placeholder="Write Message" rows="4" class="contact-textarea" aria-label="Your Message"></textarea>
+        <button type="submit" class="contact-btn" aria-label="Send Message">Send Message »</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="marquee-section">
+  <div class="container marquee-container">
+    <div class="marquee-track">
+      {[...clientLogos, ...clientLogos].map((logo, i) => (
+        <img src={logo} alt={`Client logo ${i + 1}`} class="marquee-logo" loading="lazy" />
+      ))}
+    </div>
+  </div>
+</section>

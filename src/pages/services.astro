@@ -1,0 +1,181 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services, deliverySteps } from '../data/site.js';
+---
+
+<SiteLayout
+  title="Services"
+  description="End-to-end AI and software engineering services: AI agents, custom LLMs and SLMs, intelligent document processing, enterprise software, web and mobile apps, SaaS and system integration."
+>
+  <PageHero
+    eyebrow="Services"
+    title="Intelligent Engineering for Modern Business."
+    lead="We provide end-to-end AI and software engineering services to help organisations automate operations, modernise systems and build scalable digital products."
+  />
+
+  <nav class="jump" aria-label="Services on this page">
+    <ul class="wrap">
+      {
+        services.map((service) => (
+          <li>
+            <a href={`#${service.slug}`}>{service.title}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  {
+    services.map((service, index) => (
+      <section id={service.slug} class:list={['section', 'service', { 'section--tint': index % 2 === 1 }]}>
+        <div class="wrap split split--even">
+          <div class="copy" data-reveal>
+            <p class="eyebrow">{service.title}</p>
+            <h2>{service.tagline}</h2>
+            <p class="lead">{service.description}</p>
+            <h3>Capabilities</h3>
+            <ul class="ticks">
+              {service.capabilities.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div class="media" data-reveal>
+            <Photo name={`service-${service.slug}`} alt={`Illustration: ${service.title}`} ratio="4 / 3" />
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <SectionHead eyebrow="How we work" title="Our Delivery Approach" />
+      <ol class="grid steps" data-reveal>
+        {
+          deliverySteps.map((step, index) => (
+            <li>
+              <span class="step-no">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{step.name}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand title="Tell Us What You Want to Build." />
+</SiteLayout>
+
+<style>
+  .jump {
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-block: 1rem;
+  }
+
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none;
+    color: var(--muted);
+    transition:
+      border-color 0.18s ease,
+      color 0.18s ease;
+  }
+
+  .jump a:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .service .split {
+    align-items: center;
+  }
+
+  .copy {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .copy h3 {
+    margin-top: 0.5rem;
+    font: 500 0.78rem/1.4 var(--font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  @media (min-width: 560px) {
+    .copy .ticks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1.5rem;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .service.section--tint .media {
+      order: -1;
+    }
+  }
+
+  .steps li {
+    min-width: 0;
+    padding-top: 1.1rem;
+    border-top: 2px solid var(--line);
+  }
+
+  .step-no {
+    display: block;
+    margin-bottom: 0.6rem;
+    font: 500 0.85rem/1 var(--font-mono);
+    letter-spacing: 0.08em;
+    color: var(--brand);
+  }
+
+  .steps h3 {
+    margin-bottom: 0.35rem;
+    font-size: 1.25rem;
+  }
+
+  .steps p {
+    color: var(--muted);
+  }
+
+  @media (min-width: 560px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 2rem;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .steps {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+</style>

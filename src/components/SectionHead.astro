@@ -1,0 +1,26 @@
+---
+const { eyebrow, title, lead, center = false } = Astro.props;
+---
+
+<header class:list={['section-head', { 'section-head--center': center }]} data-reveal>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2>{title}</h2>
+  {lead && <p class="lead">{lead}</p>}
+  <slot />
+</header>
+
+<style>
+  .section-head {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    max-width: 50rem;
+    margin-bottom: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+  }
+
+  .section-head--center {
+    justify-items: center;
+    margin-inline: auto;
+    text-align: center;
+  }
+</style>

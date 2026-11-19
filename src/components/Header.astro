@@ -1,0 +1,309 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import mark from '../assets/logo-mark.png';
+import { nav } from '../data/site.js';
+
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isActive = (href) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
+---
+
+<header class="site-header" data-header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Apploom Technologies – home">
+      <Image src={mark} alt="" width={40} height={40} densities={[1, 2]} loading="eager" />
+      <span class="brand-text">
+        <strong>Apploom</strong>
+        <small>Applied AI Engineering</small>
+      </span>
+    </a>
+
+    <nav id="site-nav" class="nav" aria-label="Primary">
+      <ul>
+        {
+          nav.map((item) => (
+            <li class:list={{ 'nav-home': item.href === '/' }}>
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="btn btn--primary nav-cta-mobile" href="/contact">Discuss Your Project</a>
+    </nav>
+
+    <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme">
+      <Icon name="lucide:moon" class="icon-moon" />
+      <Icon name="lucide:sun" class="icon-sun" />
+    </button>
+
+    <a class="btn btn--primary nav-cta-desktop" href="/contact">Discuss Your Project</a>
+
+    <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">
+      <Icon name="lucide:menu" class="icon-open" />
+      <Icon name="lucide:x" class="icon-close" />
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--line);
+    background: var(--header-bg);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: var(--header-h);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+    margin-right: auto;
+    text-decoration: none;
+  }
+
+  .brand img {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .brand-text {
+    display: grid;
+    gap: 0.15rem;
+    line-height: 1.1;
+  }
+
+  .brand-text strong {
+    font: 700 1.2rem/1 var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  .brand-text small {
+    font: 500 0.62rem/1 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--muted);
+  }
+
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      border-color 0.18s ease,
+      color 0.18s ease;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .icon-sun,
+  .icon-close,
+  .menu-toggle[aria-expanded='true'] .icon-open,
+  :global([data-theme='dark']) .icon-moon {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .icon-close,
+  :global([data-theme='dark']) .icon-sun {
+    display: block;
+  }
+
+  .nav a {
+    text-decoration: none;
+  }
+
+  .nav-cta-desktop {
+    display: none;
+  }
+
+  /* Small screens: the nav is a panel under the bar */
+  @media (max-width: 1139px) {
+    .nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      max-height: calc(100vh - var(--header-h));
+      max-height: calc(100dvh - var(--header-h));
+      padding: 0.5rem var(--gutter) 1.25rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .nav.is-open {
+      display: block;
+    }
+
+    .nav li a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 3.25rem;
+      padding: 0.5rem 0.25rem;
+      border-bottom: 1px solid var(--line);
+      font-weight: 500;
+    }
+
+    .nav li a[aria-current='page'] {
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    .nav-cta-mobile {
+      width: 100%;
+      margin-top: 1rem;
+    }
+  }
+
+  @media (max-width: 399px) {
+    .brand-text small {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1140px) {
+    .bar {
+      gap: 0.75rem;
+    }
+
+    .menu-toggle,
+    .nav-cta-mobile,
+    .nav-home {
+      display: none;
+    }
+
+    .nav-cta-desktop {
+      display: inline-flex;
+      min-height: 2.75rem;
+      padding-block: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .nav ul {
+      display: flex;
+      align-items: center;
+      gap: 0.125rem;
+    }
+
+    .nav li a {
+      position: relative;
+      display: block;
+      padding: 0.55rem 0.7rem;
+      border-radius: var(--r-sm);
+      font-size: 0.95rem;
+      font-weight: 500;
+      white-space: nowrap;
+      color: var(--muted);
+      transition:
+        color 0.18s ease,
+        background-color 0.18s ease;
+    }
+
+    .nav li a:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .nav li a[aria-current='page'] {
+      color: var(--ink);
+    }
+
+    .nav li a[aria-current='page']::after {
+      content: '';
+      position: absolute;
+      left: 0.7rem;
+      right: 0.7rem;
+      bottom: 0.1rem;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--warp) 0 58%, transparent 58% 70%, var(--weft) 70%);
+    }
+  }
+</style>
+
+<script>
+  const root = document.documentElement;
+  const header = document.querySelector('[data-header]');
+  const nav = document.getElementById('site-nav');
+  const menuBtn = header?.querySelector('.menu-toggle');
+  const themeBtn = header?.querySelector('.theme-toggle');
+
+  if (header && nav && menuBtn) {
+    const isOpen = () => nav.classList.contains('is-open');
+    const setOpen = (open) => {
+      nav.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+
+    menuBtn.addEventListener('click', () => setOpen(!isOpen()));
+    nav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('click', (event) => {
+      if (isOpen() && !header.contains(event.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        menuBtn.focus();
+      }
+    });
+    window.matchMedia('(min-width: 1140px)').addEventListener('change', () => setOpen(false));
+  }
+
+  if (themeBtn) {
+    const label = () =>
+      themeBtn.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    const stored = () => {
+      try {
+        return localStorage.getItem('theme');
+      } catch {
+        return null;
+      }
+    };
+
+    label();
+    themeBtn.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem('theme', root.dataset.theme);
+      } catch {}
+      label();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+      if (stored()) return;
+      root.dataset.theme = event.matches ? 'dark' : 'light';
+      label();
+    });
+  }
+</script>

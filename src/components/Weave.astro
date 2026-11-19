@@ -1,0 +1,162 @@
+---
+// A plain weave: cyan warp threads (AI) crossed over and under by amber weft threads (human judgement).
+const { animated = true, class: className } = Astro.props;
+
+const COUNT = 12;
+const GAP = 27;
+const SIZE = 600;
+const SPREAD = 1.75;
+const mid = SIZE / 2;
+const start = mid - ((COUNT - 1) * GAP) / 2;
+const end = start + (COUNT - 1) * GAP;
+const r = (n) => Math.round(n * 10) / 10;
+const pos = (i) => r(start + i * GAP);
+const fan = (i) => r(mid + (pos(i) - mid) * SPREAD);
+const lead = r(start * 0.5);
+const tail = r(end + start * 0.5);
+
+// Loose ends fan out, then the threads run parallel through the woven area.
+const warp = Array.from({ length: COUNT }, (_, i) => {
+  const x = pos(i);
+  const f = fan(i);
+  return `M${f} -30C${f} ${lead} ${x} ${lead} ${x} ${start}L${x} ${end}C${x} ${tail} ${f} ${tail} ${f} ${SIZE + 30}`;
+});
+const weft = Array.from({ length: COUNT }, (_, i) => {
+  const y = pos(i);
+  const f = fan(i);
+  return `M-30 ${f}C${lead} ${f} ${lead} ${y} ${start} ${y}L${end} ${y}C${tail} ${y} ${tail} ${f} ${SIZE + 30} ${f}`;
+});
+
+// Wefts are drawn on top; these short warp pieces are redrawn at alternate crossings to pass over them.
+const reach = GAP * 0.3;
+let overs = '';
+for (let i = 0; i < COUNT; i++) {
+  for (let j = 0; j < COUNT; j++) {
+    if ((i + j) % 2 === 0) overs += `M${pos(i)} ${r(pos(j) - reach)}V${r(pos(j) + reach)}`;
+  }
+}
+
+const pulses = [weft[3], weft[8], warp[6]];
+---
+
+<svg
+  class:list={['weave', { 'weave--animated': animated }, className]}
+  viewBox={`0 0 ${SIZE} ${SIZE}`}
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  <g class="weave-warp">
+    {warp.map((d, i) => <path d={d} pathLength="1" style={`--i:${i}`} />)}
+  </g>
+  <g class="weave-weft">
+    {weft.map((d, i) => <path d={d} pathLength="1" style={`--i:${i}`} />)}
+  </g>
+  {
+    animated && (
+      <g class="weave-pulse">
+        {pulses.map((d, i) => (
+          <path d={d} pathLength="1" style={`--i:${i}`} />
+        ))}
+      </g>
+    )
+  }
+  <g class="weave-over">
+    <path class="weave-gap" d={overs}></path>
+    <path class="weave-top" d={overs}></path>
+  </g>
+</svg>
+
+<style>
+  .weave {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+  }
+
+  path {
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+
+  .weave-warp path,
+  .weave-top {
+    stroke: var(--warp);
+  }
+
+  .weave-weft path {
+    stroke: var(--weft);
+  }
+
+  .weave-gap {
+    stroke: var(--weave-bg, var(--night));
+    stroke-width: 10;
+    stroke-linecap: butt;
+  }
+
+  .weave-top {
+    stroke-linecap: butt;
+  }
+
+  .weave-pulse path {
+    stroke: #ffffff;
+    stroke-width: 3;
+    stroke-dasharray: 0.05 0.95;
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .weave--animated .weave-warp path,
+    .weave--animated .weave-weft path {
+      stroke-dasharray: 1 1;
+      stroke-dashoffset: 1;
+      animation: weave-draw 1.5s cubic-bezier(0.65, 0, 0.2, 1) forwards;
+      animation-delay: calc(var(--i) * 55ms);
+    }
+
+    .weave--animated .weave-weft path {
+      animation-delay: calc(0.5s + var(--i) * 55ms);
+    }
+
+    .weave--animated .weave-over {
+      opacity: 0;
+      animation: weave-show 0.5s ease 1.9s forwards;
+    }
+
+    .weave--animated .weave-pulse path {
+      animation: weave-pulse 6s linear infinite;
+      animation-delay: calc(2.6s + var(--i) * 1.9s);
+    }
+  }
+
+  @keyframes weave-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes weave-show {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes weave-pulse {
+    0% {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+    8%,
+    40% {
+      opacity: 0.9;
+    }
+    50%,
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+</style>

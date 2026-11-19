@@ -1,0 +1,91 @@
+---
+import { Icon } from 'astro-icon/components';
+
+const { title, text, primary = { label: 'Discuss Your Project', href: '/contact' }, secondary } = Astro.props;
+---
+
+<section class="section cta-band">
+  <div class="wrap">
+    <div class="panel on-dark" data-reveal>
+      <div class="copy">
+        <h2>{title}</h2>
+        {text && <p>{text}</p>}
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={primary.href}>{primary.label}<Icon name="lucide:arrow-right" /></a>
+        {secondary && <a class="btn btn--ghost" href={secondary.href}>{secondary.label}</a>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .panel {
+    position: relative;
+    display: grid;
+    gap: 1.75rem;
+    overflow: hidden;
+    padding: clamp(1.75rem, 1rem + 4vw, 4rem);
+    border-radius: calc(var(--r-lg) + 6px);
+    background: linear-gradient(135deg, #0b3f8f, var(--night-2) 62%);
+    color: var(--night-ink);
+  }
+
+  /* Warp and weft threads crossing in the corner */
+  .panel::before,
+  .panel::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .panel::before {
+    top: 0;
+    bottom: 0;
+    right: 2.5rem;
+    width: 8.5rem;
+    background: repeating-linear-gradient(90deg, var(--warp) 0 2px, transparent 2px 1.4rem);
+    opacity: 0.28;
+    -webkit-mask-image: linear-gradient(to top, #000, transparent 85%);
+    mask-image: linear-gradient(to top, #000, transparent 85%);
+  }
+
+  .panel::after {
+    left: 45%;
+    right: 0;
+    bottom: 2.5rem;
+    height: 5.7rem;
+    background: repeating-linear-gradient(0deg, var(--weft) 0 2px, transparent 2px 1.4rem);
+    opacity: 0.32;
+    -webkit-mask-image: linear-gradient(to left, #000, transparent 85%);
+    mask-image: linear-gradient(to left, #000, transparent 85%);
+  }
+
+  @media (max-width: 719px) {
+    .panel::before,
+    .panel::after {
+      display: none;
+    }
+  }
+
+  .copy,
+  .btn-row {
+    position: relative;
+    z-index: 1;
+  }
+
+  .copy {
+    display: grid;
+    gap: 1rem;
+    max-width: 44rem;
+  }
+
+  h2 {
+    color: #ffffff;
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: var(--night-muted);
+  }
+</style>

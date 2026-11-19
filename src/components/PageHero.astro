@@ -1,0 +1,61 @@
+---
+import Weave from './Weave.astro';
+
+const { eyebrow, title, lead } = Astro.props;
+---
+
+<section class="page-hero on-dark">
+  <div class="art">
+    <Weave animated={false} />
+  </div>
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3.25rem, 2rem + 5vw, 6rem);
+    background: linear-gradient(160deg, var(--night-2), var(--night) 70%);
+    color: var(--night-ink);
+  }
+
+  .wrap {
+    position: relative;
+  }
+
+  .copy {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    max-width: 46rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem);
+    color: #ffffff;
+  }
+
+  .art {
+    position: absolute;
+    top: 50%;
+    right: max(-9rem, calc((100vw - var(--max)) / 2 - 11rem));
+    width: clamp(20rem, 42vw, 34rem);
+    opacity: 0.16;
+    transform: translateY(-50%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  @media (min-width: 1100px) {
+    .art {
+      opacity: 0.5;
+    }
+  }
+</style>

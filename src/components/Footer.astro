@@ -1,69 +1,247 @@
 ---
-import '../styles/footer.css';
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
+import mark from '../assets/logo-mark.png';
+import { company, nav, services, telHref } from '../data/site.js';
+
+const year = new Date().getFullYear();
 ---
 
-<footer class="relative overflow-hidden bg-black text-gray-300 flex flex-col justify-center">
-  <div class="flex flex-col md:flex-row flex-wrap gap-12 md:gap-4 justify-between container py-14 mx-auto">
-    <div class="flex-1 reveal-left">
-      <a href="/">
-        <img src="/assets/icons/logo.png" alt="Apploom Technologies" class="object-contain" style="height: 120px; width: auto;" />
+<footer class="site-footer on-dark">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="footer-logo" href="/" aria-label="Apploom Technologies – home">
+        <Image src={mark} alt="" width={44} height={44} densities={[1, 2]} />
+        <span>
+          <strong>Apploom</strong>
+          <small>Applied AI Engineering</small>
+        </span>
       </a>
-      <p class="text-sm leading-relaxed text-gray-400 mt-4">Apploom Technologies is a software development company delivering tailored digital solutions – from web & mobile apps to ERP systems and real-time analytics platforms – empowering businesses to scale faster and smarter.</p>
-
-      <div class="flex space-x-4 mt-6">
-        <a href="https://www.facebook.com/share/17Vo1krVH7/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="w-12 h-12 flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg social-icon" aria-label="Facebook">
-          <Icon name="mdi:facebook" width="18" height="18" />
-        </a>
-        <a href="https://www.instagram.com/apploom_tech" target="_blank" rel="noopener noreferrer" class="w-12 h-12 flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg social-icon" aria-label="Instagram">
-          <Icon name="mdi:instagram" width="18" height="18" />
-        </a>
-        <a href="https://www.linkedin.com/company/apploom-tech" target="_blank" rel="noopener noreferrer" class="w-12 h-12 flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg social-icon" aria-label="LinkedIn">
-          <Icon name="mdi:linkedin" width="18" height="18" />
-        </a>
-      </div>
+      <p>{company.summary}</p>
+      <p class="creed">
+        <span class="creed-ai">AI accelerates execution.</span>
+        <span class="creed-human">Human intelligence guides decisions.</span>
+      </p>
     </div>
 
-    <div class="flex-1" data-delay="200">
-      <h3 class="mb-4 text-white font-semibold text-lg">Quick Links</h3>
-      <div class="grid md:grid-cols-2 ml-4 gap-4 text-sm">
-        <div>
-          <ul class="space-y-2">
-            <li class="footer-link-item"><a href="/services/ui-ux-design-and-engineering" class="hover:text-blue-400 transition-colors duration-200 footer-link">UI/UX Design and Engineering</a></li>
-            <li class="footer-link-item"><a href="/services/custom-web-development" class="hover:text-blue-400 transition-colors duration-200 footer-link">Custom Web Development</a></li>
-            <li class="footer-link-item"><a href="/services/mobile-app-development" class="hover:text-blue-400 transition-colors duration-200 footer-link">Mobile App Development</a></li>
-            <li class="footer-link-item"><a href="/services/e-commerce-Development" class="hover:text-blue-400 transition-colors duration-200 footer-link">Website & E-commerce Development</a></li>
-            <li class="footer-link-item"><a href="/services/custom-cms-development" class="hover:text-blue-400 transition-colors duration-200 footer-link">Custom CMS Development</a></li>
-            <li class="footer-link-item"><a href="/services/erp-solutions" class="hover:text-blue-400 transition-colors duration-200 footer-link">ERP Solutions</a></li>
-            <li class="footer-link-item"><a href="/services/tech-consulting" class="hover:text-blue-400 transition-colors duration-200 footer-link">Tech Consultant</a></li>
-            <li class="footer-link-item"><a href="/services/automation" class="hover:text-blue-400 transition-colors duration-200 footer-link">Automation</a></li>
-          </ul>
-        </div>
-        <div>
-          <ul class="space-y-2">
-            <li class="footer-link-item"><a href="/aboutus" class="hover:text-blue-400 transition-colors duration-200 footer-link">About Us</a></li>
-            <li class="footer-link-item"><a href="/our-works" class="hover:text-blue-400 transition-colors duration-200 footer-link">Our works</a></li>
-            <li class="footer-link-item"><a href="/contact" class="hover:text-blue-400 transition-colors duration-200 footer-link">Contact</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
+    <nav aria-label="Footer">
+      <h2>Company</h2>
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
 
-    <div class="flex-1" data-delay="400">
-      <div class="bg-[#111] rounded-xl border border-gray-700 p-6 shadow-lg backdrop-blur-md hover:shadow-blue-500/50 transition">
-        <h3 class="text-lg font-semibold mb-2 text-white">Stay in the Loop</h3>
-        <p class="text-sm text-gray-400 mb-4">Subscribe to receive product updates, insights, and industry news.</p>
-        <form class="space-y-3" onsubmit="return false;">
-          <input type="email" placeholder="Enter email" class="w-full px-4 py-2 bg-black/60 border border-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-400 text-sm text-gray-200 placeholder-gray-500 subscribe-input" required />
-          <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-cyan-400 hover:opacity-90 text-white py-2 rounded-full font-medium transition-all duration-300 subscribe-btn">Subscribe »</button>
-        </form>
-      </div>
+    <nav aria-label="Services">
+      <h2>Services</h2>
+      <ul>
+        {services.map((s) => <li><a href={`/services#${s.slug}`}>{s.title}</a></li>)}
+      </ul>
+    </nav>
+
+    <div>
+      <h2>Contact</h2>
+      <address>
+        <strong>{company.legalName}</strong>
+        <span>{company.addressLines.join(' ')}</span>
+      </address>
+      <ul class="contact-list">
+        <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
+        {company.phones.map((phone) => <li><a href={telHref(phone)}>{phone}</a></li>)}
+      </ul>
+      <ul class="social">
+        {
+          company.social.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.label}: ${s.handle}`}>
+                <Icon name={s.icon} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 
-  <div class="w-full border-t border-gray-900 mt-8 py-6 text-center text-sm text-gray-500">&copy; <span id="currentYear">2026</span> Apploom Technologies. All rights reserved.</div>
+  <div class="wrap footer-base">
+    <p>© {year} {company.legalName}. All rights reserved.</p>
+    <p>Thanjavur, Tamil Nadu, India</p>
+  </div>
 </footer>
 
-<script>
-  import '../scripts/footer.js';
-</script>
+<style>
+  .site-footer {
+    margin-top: auto;
+    background: var(--night);
+    color: var(--night-muted);
+    font-size: 0.95rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 2.5rem 2rem;
+    padding-block: clamp(3rem, 2rem + 4vw, 4.5rem) 2.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .footer-grid {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr) minmax(0, 1.4fr) minmax(0, 1.3fr);
+      gap: 3rem;
+    }
+
+    .footer-brand {
+      grid-column: auto;
+    }
+  }
+
+  .footer-grid > * {
+    min-width: 0;
+  }
+
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1.1rem;
+    text-decoration: none;
+    color: #ffffff;
+  }
+
+  .footer-logo img {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .footer-logo span {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .footer-logo strong {
+    font: 700 1.35rem/1 var(--font-display);
+  }
+
+  .footer-logo small {
+    font: 500 0.64rem/1 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--night-muted);
+  }
+
+  .footer-brand p {
+    max-width: 44ch;
+  }
+
+  .creed {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 1.25rem;
+    font-weight: 500;
+    color: var(--night-ink);
+  }
+
+  .creed span {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+
+  .creed span::before {
+    content: '';
+    flex: none;
+    width: 1.1rem;
+    height: 2px;
+    transform: translateY(-0.3em);
+    background: var(--warp);
+  }
+
+  .creed .creed-human::before {
+    background: var(--weft);
+  }
+
+  h2 {
+    margin-bottom: 1rem;
+    font: 500 0.75rem/1.4 var(--font-mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  nav ul,
+  .contact-list {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  a {
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+
+  nav a,
+  .contact-list a {
+    display: inline-block;
+    padding-block: 0.15rem;
+  }
+
+  a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+
+  address {
+    display: grid;
+    gap: 0.1rem;
+    margin-bottom: 1rem;
+    font-style: normal;
+  }
+
+  address strong {
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+    color: var(--night-ink);
+  }
+
+  .social {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+  }
+
+  .social a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--night-line);
+    border-radius: var(--r-md);
+    color: var(--night-ink);
+    transition:
+      border-color 0.18s ease,
+      color 0.18s ease;
+  }
+
+  .social a:hover {
+    border-color: var(--warp);
+    color: var(--warp);
+  }
+
+  .footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 1.25rem 1.75rem;
+    border-top: 1px solid var(--night-line);
+    font-size: 0.85rem;
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+import { Icon } from 'astro-icon/components';
+import { recognitions } from '../data/site.js';
+---
+
+<ul class="grid recognitions" data-reveal>
+  {
+    recognitions.map((item) => (
+      <li class="card">
+        <span class="icon-tile">
+          <Icon name={item.icon} />
+        </span>
+        <div>
+          <h3>{item.name}</h3>
+          <p>{item.detail}</p>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .card {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .card div {
+    min-width: 0;
+  }
+
+  @media (min-width: 800px) {
+    .recognitions {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

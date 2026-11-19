@@ -1,0 +1,195 @@
+---
+import { Icon } from 'astro-icon/components';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Photo from '../components/Photo.astro';
+import Recognitions from '../components/Recognitions.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { values, capabilities } from '../data/site.js';
+---
+
+<SiteLayout
+  title="About Us"
+  description="Apploom Technologies is an Applied AI Engineering and software development company building intelligent, scalable and business-oriented technology solutions."
+>
+  <PageHero
+    eyebrow="About Us"
+    title="Engineering Intelligence. Delivering Impact."
+    lead="Apploom Technologies Private Limited is an Applied AI Engineering and software development company focused on building intelligent, scalable and business-oriented technology solutions. We bring together software engineering, artificial intelligence and practical domain knowledge to solve complex operational challenges."
+  />
+
+  <section class="section">
+    <div class="wrap split split--even centered">
+      <div class="copy" data-reveal>
+        <p class="eyebrow">Who we are</p>
+        <h2>A Technology Company Built Around Applied Innovation</h2>
+        <p class="lead">
+          We believe technology should solve meaningful problems, simplify complex processes and create measurable value.
+        </p>
+        <p class="muted">
+          Our team works across AI engineering, enterprise software, mobile applications and digital product development
+          to help organisations move from traditional workflows to intelligent digital operations.
+        </p>
+      </div>
+      <div data-reveal>
+        <Photo name="about-team" alt="The Apploom team at work in the Thanjavur office" ratio="16 / 10" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <SectionHead eyebrow="Purpose" title="Our Mission and Vision" />
+      <div class="grid cols-2" data-reveal>
+        <article class="card purpose">
+          <span class="icon-tile"><Icon name="lucide:target" /></span>
+          <h3>Mission</h3>
+          <p>
+            To engineer practical and intelligent technology solutions that help businesses and institutions improve
+            operations, accelerate innovation and achieve sustainable growth.
+          </p>
+        </article>
+        <article class="card purpose">
+          <span class="icon-tile"><Icon name="lucide:eye" /></span>
+          <h3>Vision</h3>
+          <p>
+            To become a trusted global engineering partner for organisations seeking meaningful transformation through
+            applied artificial intelligence and software innovation.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead eyebrow="Values" title="Our Core Values" />
+      <ul class="grid values" data-reveal>
+        {
+          values.map((value) => (
+            <li class="card">
+              <span class="icon-tile">
+                <Icon name={value.icon} />
+              </span>
+              <h3>{value.name}</h3>
+              <p>{value.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap">
+      <SectionHead eyebrow="Capabilities" title="Our Engineering Capabilities" />
+      <ul class="grid cols-4 capabilities" data-reveal>
+        {
+          capabilities.map((item) => (
+            <li>
+              <Icon name="lucide:check" />
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead eyebrow="Recognition" title="Government Recognitions" />
+      <Recognitions />
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap split split--even centered">
+      <div data-reveal>
+        <Photo
+          name="about-philosophy"
+          alt="An engineer reviewing AI-generated results before approving them"
+          ratio="4 / 3"
+        />
+      </div>
+      <div class="copy" data-reveal>
+        <p class="eyebrow">Our philosophy</p>
+        <h2>AI Accelerates Execution. Human Intelligence Guides Decisions.</h2>
+        <p class="lead">We believe AI should enhance human capability, not replace human judgement.</p>
+        <p class="muted">
+          Our approach combines intelligent automation with human oversight to build technology that is responsible,
+          practical and valuable.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Let’s Build Something Meaningful Together." />
+</SiteLayout>
+
+<style>
+  .centered {
+    align-items: center;
+  }
+
+  .copy {
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+  }
+
+  .purpose {
+    gap: 0.9rem;
+  }
+
+  .purpose h3 {
+    font-size: 1.4rem;
+  }
+
+  .purpose p {
+    font-size: 1.05rem;
+  }
+
+  @media (min-width: 640px) {
+    .values {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .values li:last-child {
+      grid-column: span 2;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .values {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .values li {
+      grid-column: span 2;
+    }
+
+    .values li:nth-child(n + 4) {
+      grid-column: span 3;
+    }
+  }
+
+  .capabilities li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    min-width: 0;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--bg);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .capabilities [data-icon] {
+    margin-top: 0.1em;
+    color: var(--brand);
+  }
+</style>

@@ -1,0 +1,63 @@
+---
+import SectionHead from './SectionHead.astro';
+import { testimonials } from '../data/site.js';
+
+// Only quotes a client has signed off on are published.
+const approved = testimonials.filter((t) => t.approved && t.quote && t.name);
+---
+
+{
+  approved.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <SectionHead
+          eyebrow="Testimonials"
+          title="What Our Clients Say"
+          lead="Real experiences from organisations that have worked with Apploom."
+        />
+        <ul class="grid cols-3" data-reveal>
+          {approved.map((t) => (
+            <li class="card quote">
+              <blockquote>
+                <p>“{t.quote}”</p>
+              </blockquote>
+              <p class="who">
+                <strong>{t.name}</strong>
+                <span>
+                  {t.role}, {t.organisation}
+                </span>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .quote {
+    justify-content: space-between;
+    gap: 1.5rem;
+    border-top: 3px solid var(--weft);
+  }
+
+  blockquote {
+    margin: 0;
+  }
+
+  blockquote p {
+    font-size: 1.05rem;
+    color: var(--ink);
+  }
+
+  .who {
+    display: grid;
+    gap: 0.1rem;
+    font-size: 0.9rem;
+  }
+
+  .who strong {
+    color: var(--ink);
+  }
+</style>

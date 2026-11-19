@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+
+// Images are looked up by file name (without extension) in src/assets/images,
+// so a placeholder can be replaced by a .jpg/.webp/.png of the same name.
+const files = import.meta.glob('../assets/images/*.{png,jpg,jpeg,webp,avif}', { eager: true });
+const byName = {};
+for (const [path, mod] of Object.entries(files)) {
+  const base = path.split('/').pop().replace(/\.[^.]+$/, '');
+  if (byName[base]) {
+    throw new Error(`Two images are named "${base}" in src/assets/images. Keep only one of them.`);
+  }
+  byName[base] = mod.default;
+}
+
+const {
+  name,
+  alt,
+  ratio = '4 / 3',
+  sizes = '(min-width: 960px) 580px, 100vw',
+  loading = 'lazy',
+  class: className,
+} = Astro.props;
+
+const src = byName[name];
+if (!src) {
+  throw new Error(`Image "${name}" was not found in src/assets/images.`);
+}
+---
+
+<div class:list={['photo', className]} style={`aspect-ratio: ${ratio}`}>
+  <Image src={src} alt={alt} widths={[480, 800, 1200, 1600]} sizes={sizes} loading={loading} />
+</div>

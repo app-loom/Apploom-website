@@ -1,0 +1,110 @@
+---
+import { Icon } from 'astro-icon/components';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { products } from '../data/site.js';
+---
+
+<SiteLayout
+  title="Products"
+  description="Apploom’s software products and business platforms: AI LMS, Salesforce AI, Two Rings and Apploom POS, plus custom product engineering."
+>
+  <PageHero
+    eyebrow="Products"
+    title="Digital Products. Practical Business Solutions."
+    lead="We build technology platforms that simplify everyday operations, connect business processes and support organisational growth."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead eyebrow="Platforms" title="Our Platforms" />
+      <div class="grid cols-2 products">
+        {
+          products.map((product) => (
+            <article id={product.slug} class="card product" data-reveal>
+              <Photo
+                name={`product-${product.slug}`}
+                alt={`${product.name} product preview`}
+                ratio="16 / 10"
+                sizes="(min-width: 640px) 50vw, 100vw"
+              />
+              <div class="product-body">
+                <div class="product-title">
+                  <span class="icon-tile">
+                    <Icon name={product.icon} />
+                  </span>
+                  <h3>{product.name}</h3>
+                </div>
+                <p>{product.description}</p>
+                {product.features && (
+                  <ul class="ticks">
+                    {product.features.map((feature) => (
+                      <li>{feature}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Custom Product Engineering"
+    text="Have a product idea that does not fit into an existing platform? We work with organisations and founders to design, engineer and develop custom software products aligned with their business models."
+    primary={{ label: 'Build Your Product with Apploom', href: '/contact' }}
+  />
+</SiteLayout>
+
+<style>
+  .product {
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .product :global(.photo) {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+  }
+
+  .product-body {
+    display: grid;
+    gap: 0.9rem;
+    align-content: start;
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  }
+
+  .product-title {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .product-title h3 {
+    font-size: 1.4rem;
+  }
+
+  .product-body > p {
+    font-size: 1.02rem;
+  }
+
+  .product .ticks {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.98rem;
+  }
+
+  @media (min-width: 480px) {
+    .product .ticks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1.25rem;
+    }
+  }
+</style>

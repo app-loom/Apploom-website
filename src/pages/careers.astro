@@ -1,0 +1,240 @@
+---
+import { Icon } from 'astro-icon/components';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Photo from '../components/Photo.astro';
+import { company, openings, jobListingFields, telHref } from '../data/site.js';
+
+const applyHref = (jobTitle = '[Job Title]') =>
+  `mailto:${company.email}?subject=${encodeURIComponent(`Application for ${jobTitle}`)}`;
+---
+
+<SiteLayout
+  title="Careers"
+  description="Careers at Apploom Technologies. We are always interested in connecting with people who are passionate about software engineering and artificial intelligence."
+>
+  <PageHero
+    eyebrow="Careers"
+    title="Build the Future of Technology with Apploom."
+    lead="We are always interested in connecting with talented individuals who are passionate about software engineering, artificial intelligence and building practical technology solutions."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead
+        eyebrow="Openings"
+        title="Current Openings"
+        lead="Vacancies are listed here when positions are available."
+      />
+
+      {
+        openings.length > 0 ? (
+          <ul class="grid jobs">
+            {openings.map((job) => (
+              <li class="card job" data-reveal>
+                <header>
+                  <h3>{job.title}</h3>
+                  <p class="tags">
+                    {[job.department, job.type, job.location].filter(Boolean).map((item) => (
+                      <span class="tag">{item}</span>
+                    ))}
+                  </p>
+                </header>
+                <dl>
+                  {job.experience && (
+                    <div>
+                      <dt>Experience required</dt>
+                      <dd>{job.experience}</dd>
+                    </div>
+                  )}
+                  {job.skills?.length > 0 && (
+                    <div>
+                      <dt>Required skills</dt>
+                      <dd>{job.skills.join(', ')}</dd>
+                    </div>
+                  )}
+                  {job.deadline && (
+                    <div>
+                      <dt>Application deadline</dt>
+                      <dd>{job.deadline}</dd>
+                    </div>
+                  )}
+                </dl>
+                {job.responsibilities?.length > 0 && (
+                  <div>
+                    <h4>Key responsibilities</h4>
+                    <ul class="ticks">
+                      {job.responsibilities.map((item) => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                <a class="btn btn--primary" href={applyHref(job.title)}>
+                  Apply by email
+                  <Icon name="lucide:arrow-right" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="empty" data-reveal>
+            <span class="icon-tile">
+              <Icon name="lucide:briefcase" />
+            </span>
+            <div>
+              <p class="empty-title">Each listing shows</p>
+              <ul class="fields">
+                {jobListingFields.map((field) => (
+                  <li class="tag">{field}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="wrap split split--even apply">
+      <div class="copy" data-reveal>
+        <p class="eyebrow">Apply</p>
+        <h2>How to Apply</h2>
+        <p class="lead">
+          Share your updated resume and portfolio by email to{' '}
+          <a href={`mailto:${company.email}`}>{company.email}</a> with the subject “Application for [Job Title]”.
+        </p>
+        <ul class="phones">
+          {
+            company.phones.map((phone) => (
+              <li>
+                <Icon name="lucide:phone" />
+                <a href={telHref(phone)}>{phone}</a>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="btn btn--primary" href={applyHref()}>
+          Email Your Application
+          <Icon name="lucide:arrow-right" />
+        </a>
+      </div>
+      <div data-reveal>
+        <Photo name="careers-team" alt="Engineers collaborating at a shared table" ratio="16 / 10" />
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+    border: 1.5px dashed var(--line);
+    border-radius: var(--r-lg);
+  }
+
+  .empty > div {
+    flex: 1 1 16rem;
+    min-width: 0;
+  }
+
+  .empty-title {
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+  }
+
+  .fields,
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .fields .tag {
+    background: var(--surface);
+  }
+
+  @media (min-width: 860px) {
+    .jobs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .job {
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .job h3 {
+    margin-bottom: 0.7rem;
+    font-size: 1.35rem;
+  }
+
+  .job dl {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+  }
+
+  .job dt,
+  .job h4 {
+    margin-bottom: 0.25rem;
+    font: 500 0.75rem/1.4 var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .job dd {
+    margin: 0;
+  }
+
+  .job .btn {
+    margin-top: auto;
+  }
+
+  .apply {
+    align-items: center;
+  }
+
+  .copy {
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+  }
+
+  .copy .lead a {
+    color: var(--brand);
+    font-weight: 500;
+  }
+
+  .phones {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .phones li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-weight: 500;
+  }
+
+  .phones [data-icon] {
+    color: var(--brand);
+  }
+
+  .phones a {
+    text-decoration: none;
+  }
+
+  .phones a:hover {
+    text-decoration: underline;
+  }
+</style>

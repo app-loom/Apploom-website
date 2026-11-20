@@ -5,14 +5,12 @@ import SectionHead from '../components/SectionHead.astro';
 import Weave from '../components/Weave.astro';
 import Photo from '../components/Photo.astro';
 import Recognitions from '../components/Recognitions.astro';
-import Testimonials from '../components/Testimonials.astro';
-import CtaBand from '../components/CtaBand.astro';
 import { clients, services, challenges, outcomes, industries, caseStudies, products } from '../data/site.js';
 
 const featuredCases = caseStudies.filter((c) => c.featured);
 ---
 
-<SiteLayout>
+<SiteLayout description="Apploom Technologies builds AI tools and custom software for teams that work with complex documents, disconnected systems and manual processes.">
   <section class="hero on-dark">
     <div class="hero-art">
       <Weave />
@@ -44,38 +42,7 @@ const featuredCases = caseStudies.filter((c) => c.featured);
     </div>
   </section>
 
-  <section class="section section--tint">
-    <div class="wrap">
-      <SectionHead
-        eyebrow="Clients"
-        title="Trusted by Organisations. Driven by Engineering."
-        lead="We work with businesses, educational institutions, healthcare organisations and technology partners to develop solutions that address real-world challenges."
-      />
-      <ul class="clients" data-reveal>
-        {
-          clients.map((client) => (
-            <li>
-              <strong>{client.name}</strong>
-              {client.place && <span>{client.place}</span>}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <SectionHead
-        eyebrow="Recognition"
-        title="Recognised Within India’s Startup Ecosystem"
-        lead="Apploom Technologies is part of India’s growing technology and startup ecosystem."
-      />
-      <Recognitions />
-    </div>
-  </section>
-
-  <section class="section section--tint">
+  <section id="about" class="section section--tint">
     <div class="wrap split split--even about">
       <div data-reveal>
         <Photo
@@ -86,27 +53,27 @@ const featuredCases = caseStudies.filter((c) => c.featured);
       </div>
       <div class="about-copy" data-reveal>
         <p class="eyebrow">About Apploom</p>
-        <h2>Engineering Technology Around Real Business Needs</h2>
+        <h2>Technology shaped by the work it supports</h2>
         <p class="lead">
-          Apploom Technologies Private Limited is a technology company focused on Applied AI Engineering, custom software
-          development and digital product innovation.
+          Apploom Technologies Private Limited builds AI systems and custom software for organisations that work with
+          complex documents, disconnected systems and manual processes.
         </p>
         <p class="muted">
-          We combine AI engineering, software architecture and domain understanding to build technology that works in
-          real business environments. Our expertise spans AI agents, custom language models, intelligent document
-          processing, enterprise platforms, web and mobile applications, and SaaS product development.
+          Our engineers develop AI agents, custom language models, document processing systems, enterprise platforms,
+          and web and mobile applications. In every project the software takes on the repetitive work, and your
+          specialists keep the decisions that need their judgement.
         </p>
         <a class="btn btn--ghost" href="/about">Discover Apploom<Icon name="lucide:arrow-right" /></a>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section id="services" class="section">
     <div class="wrap">
       <SectionHead
         eyebrow="Services"
-        title="Technology Services Built Around Your Business"
-        lead="We develop intelligent technology solutions that help organisations automate operations, improve productivity and scale efficiently."
+        title="What we can build with you"
+        lead="Whether you need to connect existing applications or build a new platform, we design, develop and test the software against the way your team works."
       />
       <ul class="grid services" data-reveal>
         {
@@ -133,12 +100,36 @@ const featuredCases = caseStudies.filter((c) => c.featured);
     </div>
   </section>
 
-  <section class="section section--tint">
+  <section id="products" class="section section--tint">
+    <div class="wrap">
+      <SectionHead
+        eyebrow="Products"
+        title="Platforms for learning, sales and retail"
+        lead="Our products help educators track learning, retailers manage sales and membership teams connect people."
+      />
+      <ul class="grid cols-4" data-reveal>
+        {
+          products.map((product) => (
+            <li class="card card--link">
+              <span class="icon-tile"><Icon name={product.icon} /></span>
+              <h3><a href={`/products#${product.slug}`}>{product.name}</a></h3>
+              <p>{product.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="section-foot">
+        <a class="btn btn--ghost" href="/products">Explore Our Products<Icon name="lucide:arrow-right" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="challenges" class="section">
     <div class="wrap split">
       <SectionHead
         eyebrow="Challenges"
-        title="Turning Complex Challenges into Intelligent Solutions"
-        lead="We help organisations address challenges such as:"
+        title="Where everyday work slows down"
+        lead="We start with the people doing the work: what they have to enter twice, where they wait for information and which decisions still need a specialist."
       />
       <ul class="challenges" data-reveal>
         {challenges.map((item) => <li>{item}</li>)}
@@ -146,12 +137,12 @@ const featuredCases = caseStudies.filter((c) => c.featured);
     </div>
   </section>
 
-  <section class="section outcomes on-dark">
+  <section id="outcomes" class="section outcomes on-dark">
     <div class="wrap">
       <SectionHead
         eyebrow="Outcomes"
-        title="Engineering Outcomes That Matter"
-        lead="Our projects demonstrate how applied AI and software engineering can improve operational efficiency."
+        title="Results from selected projects"
+        lead="For Siemens, we evaluated how quickly engineers could process a drawing. For other clients, the measures ranged from employees onboarded to properties managed."
       />
       <ul class="stats" data-reveal>
         {
@@ -171,13 +162,13 @@ const featuredCases = caseStudies.filter((c) => c.featured);
           ))
         }
       </ul>
-      <p class="note">These are project-specific or reported outcomes, not universal performance guarantees.</p>
+      <p class="note">These figures describe individual projects. Proof-of-concept estimates and client-reported results are not guarantees of future performance.</p>
     </div>
   </section>
 
-  <section class="section">
+  <section id="industries" class="section">
     <div class="wrap">
-      <SectionHead eyebrow="Industries" title="Domain Expertise Across Industries" />
+      <SectionHead eyebrow="Industries" title="The sectors we serve" lead="An engineer reviewing a drawing and a clinician retrieving a record need different tools. We design around the records, decisions and people in each field." />
       <ul class="grid cols-4 industries" data-reveal>
         {
           industries.map((industry) => (
@@ -191,31 +182,28 @@ const featuredCases = caseStudies.filter((c) => c.featured);
     </div>
   </section>
 
-  <section class="section section--tint">
+  <section id="recognitions" class="section section--tint">
+    <div class="wrap">
+      <SectionHead eyebrow="Recognitions" title="Our place in India’s startup ecosystem" />
+      <Recognitions />
+    </div>
+  </section>
+
+  <section id="case-studies" class="section">
     <div class="wrap">
       <SectionHead
-        eyebrow="Case studies"
-        title="Real Challenges. Engineered Solutions."
-        lead="Selected projects across industries."
+        eyebrow="Case Studies"
+        title="A closer look at the work"
+        lead="See how each project started, what we built and what changed for the people using it."
       />
       <ul class="grid cols-3" data-reveal>
         {
           featuredCases.map((item) => (
             <li class="card card--link case">
-              <Photo
-                name={`case-${item.slug}`}
-                alt={`${item.client}: ${item.title}`}
-                ratio="16 / 10"
-                sizes="(min-width: 960px) 380px, (min-width: 640px) 50vw, 100vw"
-              />
-              <div class="case-body">
-                <p class="case-client">{item.client}</p>
-                <h3>
-                  <a href={`/case-studies#${item.slug}`}>{item.title}</a>
-                </h3>
-                <p class="case-text">{item.challenge}</p>
-                <span class="tag">{item.industry}</span>
-              </div>
+              <p class="case-client">{item.client}</p>
+              <h3><a href={`/case-studies#${item.slug}`}>{item.title}</a></h3>
+              <p>{item.summary}</p>
+              <span class="tag">{item.industry}</span>
             </li>
           ))
         }
@@ -226,41 +214,25 @@ const featuredCases = caseStudies.filter((c) => c.featured);
     </div>
   </section>
 
-  <section class="section">
+  <section id="clients" class="section section--tint">
     <div class="wrap">
       <SectionHead
-        eyebrow="Products"
-        title="Technology Platforms Designed for Everyday Operations"
-        lead="Discover our growing ecosystem of software products and business platforms."
+        eyebrow="Clients"
+        title="Organisations we work with"
+        lead="Our work spans manufacturers, financial institutions, colleges and teams that serve their local communities."
       />
-      <ul class="grid cols-4" data-reveal>
+      <ul class="clients" data-reveal>
         {
-          products.map((product) => (
-            <li class="card card--link">
-              <span class="icon-tile">
-                <Icon name={product.icon} />
-              </span>
-              <h3>
-                <a href={`/products#${product.slug}`}>{product.name}</a>
-              </h3>
-              <p>{product.description}</p>
+          clients.map((client) => (
+            <li>
+              <img src={`/assets/icons/com_logos/${client.logo}`} alt={client.alt} width="150" height="150" loading="lazy" />
             </li>
           ))
         }
       </ul>
-      <div class="section-foot">
-        <a class="btn btn--ghost" href="/products">Explore Our Products<Icon name="lucide:arrow-right" /></a>
-      </div>
     </div>
   </section>
 
-  <Testimonials />
-
-  <CtaBand
-    title="Have a Business Challenge? Let’s Engineer the Solution."
-    text="Whether you need an AI-powered solution, a custom enterprise platform or a new digital product, our team is ready to understand your requirements."
-    secondary={{ label: 'Contact Our Team', href: '/contact' }}
-  />
 </SiteLayout>
 
 <style>
@@ -358,31 +330,23 @@ const featuredCases = caseStudies.filter((c) => c.featured);
 
   /* ---------- Clients ---------- */
   .clients {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
     gap: 0.75rem;
   }
 
   .clients li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.15rem 0.6rem;
-    max-width: 100%;
-    padding: 0.8rem 1.15rem;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
     border: 1px solid var(--line);
     border-radius: var(--r-md);
-    background: var(--bg);
+    background: #fff;
   }
 
-  .clients strong {
-    font: 600 1rem/1.3 var(--font-display);
-    letter-spacing: -0.01em;
-  }
-
-  .clients span {
-    font: 400 0.78rem/1.3 var(--font-mono);
-    color: var(--muted);
+  .clients img {
+    width: 6rem;
+    height: auto;
   }
 
   /* ---------- About ---------- */
@@ -595,44 +559,11 @@ const featuredCases = caseStudies.filter((c) => c.featured);
   }
 
   /* ---------- Case study cards ---------- */
-  .case {
-    gap: 0;
-    padding: 0;
-    overflow: hidden;
-  }
-
-  .case :global(.photo) {
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0;
-  }
-
-  .case-body {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.55rem;
-    padding: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
-  }
-
   .case .case-client {
     font: 500 0.76rem/1.4 var(--font-mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--brand);
-  }
-
-  .case-text {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-  }
-
-  .case-text {
-    margin-bottom: 0.6rem;
   }
 
   .case .tag {

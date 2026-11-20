@@ -1,7 +1,5 @@
 ---
-import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import mark from '../assets/logo-mark.png';
 import { company, nav, services, telHref } from '../data/site.js';
 
 const year = new Date().getFullYear();
@@ -11,11 +9,7 @@ const year = new Date().getFullYear();
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="footer-logo" href="/" aria-label="Apploom Technologies – home">
-        <Image src={mark} alt="" width={44} height={44} densities={[1, 2]} />
-        <span>
-          <strong>Apploom</strong>
-          <small>Applied AI Engineering</small>
-        </span>
+        <img src="/assets/logos/apploom_logo_for_dark_theme.png" width="792" height="335" alt="" loading="lazy" />
       </a>
       <p>{company.summary}</p>
       <p class="creed">
@@ -108,33 +102,15 @@ const year = new Date().getFullYear();
   }
 
   .footer-logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
+    display: inline-block;
     margin-bottom: 1.1rem;
     text-decoration: none;
     color: #ffffff;
   }
 
   .footer-logo img {
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-
-  .footer-logo span {
-    display: grid;
-    gap: 0.2rem;
-  }
-
-  .footer-logo strong {
-    font: 700 1.35rem/1 var(--font-display);
-  }
-
-  .footer-logo small {
-    font: 500 0.64rem/1 var(--font-mono);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--night-muted);
+    width: 9.5rem;
+    height: auto;
   }
 
   .footer-brand p {

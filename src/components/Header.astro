@@ -1,7 +1,5 @@
 ---
-import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
-import mark from '../assets/logo-mark.png';
 import { nav } from '../data/site.js';
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
@@ -11,11 +9,8 @@ const isActive = (href) => (href === '/' ? path === '/' : path === href || path.
 <header class="site-header" data-header>
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="Apploom Technologies – home">
-      <Image src={mark} alt="" width={40} height={40} densities={[1, 2]} loading="eager" />
-      <span class="brand-text">
-        <strong>Apploom</strong>
-        <small>Applied AI Engineering</small>
-      </span>
+      <img class="brand-light" src="/assets/logos/apploom_logo_for_light_theme.png" alt="" width="792" height="335" />
+      <img class="brand-dark" src="/assets/logos/apploom_logo_for_dark_theme.png" alt="" width="792" height="335" />
     </a>
 
     <nav id="site-nav" class="nav" aria-label="Primary">
@@ -68,35 +63,23 @@ const isActive = (href) => (href === '/' ? path === '/' : path === href || path.
   .brand {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
     min-width: 0;
     margin-right: auto;
     text-decoration: none;
   }
 
   .brand img {
-    flex: none;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 8rem;
+    height: auto;
   }
 
-  .brand-text {
-    display: grid;
-    gap: 0.15rem;
-    line-height: 1.1;
+  .brand-dark,
+  :global([data-theme='dark']) .brand-light {
+    display: none;
   }
 
-  .brand-text strong {
-    font: 700 1.2rem/1 var(--font-display);
-    letter-spacing: -0.01em;
-  }
-
-  .brand-text small {
-    font: 500 0.62rem/1 var(--font-mono);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    color: var(--muted);
+  :global([data-theme='dark']) .brand-dark {
+    display: block;
   }
 
   .icon-btn {
@@ -181,12 +164,6 @@ const isActive = (href) => (href === '/' ? path === '/' : path === href || path.
     .nav-cta-mobile {
       width: 100%;
       margin-top: 1rem;
-    }
-  }
-
-  @media (max-width: 399px) {
-    .brand-text small {
-      display: none;
     }
   }
 

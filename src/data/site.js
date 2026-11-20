@@ -32,15 +32,19 @@ export const nav = [
 ];
 
 export const clients = [
-  { name: 'Siemens', place: 'Bangalore' },
-  { name: 'Punjab Agricultural University' },
-  { name: 'NIEPMD', place: 'Chennai' },
-  { name: 'SVNIRTAR', place: 'Odisha' },
-  { name: 'Idhaya Engineering College for Women' },
-  { name: 'INSONS', place: 'Singapore' },
-  { name: 'MedTech Career' },
-  { name: 'OXI Gifts' },
-  { name: 'Dawoodiya Trust' },
+  { logo: 'logo1.png', alt: 'Red and blue interlocking figures' },
+  { logo: 'logo2.png', alt: 'Two Rings' },
+  { logo: 'logo3.png', alt: 'Royal Enfield' },
+  { logo: 'logo4.png', alt: 'Equitas Small Finance Bank' },
+  { logo: 'logo5.png', alt: 'St. Xavier ITI' },
+  { logo: 'logo6.png', alt: 'St. John de Britto College of Education' },
+  { logo: 'logo7.png', alt: 'Gold SN monogram' },
+  { logo: 'logo8.png', alt: 'TherMite Educare' },
+  { logo: 'logo9.png', alt: 'ChelChris Infotech' },
+  { logo: 'logo10.png', alt: 'Annai Vailankanni Arts and Science College' },
+  { logo: 'logo11.png', alt: 'Tamil Nadu Billiards & Snooker Association' },
+  { logo: 'logo12.png', alt: 'House in an open box emblem' },
+  { logo: 'logo13.png', alt: 'Regional Grand Lodge of Southern India' },
 ];
 
 export const recognitions = [
@@ -52,6 +56,7 @@ export const recognitions = [
 export const services = [
   {
     slug: 'ai-agents',
+    imageAlt: 'An engineer approving a step in an AI agent workflow shown on a large monitor',
     icon: 'lucide:bot',
     title: 'AI Agents & Agentic AI Development',
     tagline: 'Intelligent Agents. Autonomous Workflows.',
@@ -70,6 +75,7 @@ export const services = [
   },
   {
     slug: 'custom-llm-slm',
+    imageAlt: 'An engineer reviewing a language-model fine-tuning dashboard with training and evaluation charts',
     icon: 'lucide:brain-circuit',
     title: 'Custom LLM & SLM Development',
     tagline: 'Language Models Engineered for Your Domain.',
@@ -87,6 +93,7 @@ export const services = [
   },
   {
     slug: 'document-processing',
+    imageAlt: 'An engineer reviewing a scanned handwritten form beside the fields extracted from it',
     icon: 'lucide:scan-text',
     title: 'Intelligent Document Processing',
     tagline: 'Transform Documents into Structured Intelligence.',
@@ -104,6 +111,7 @@ export const services = [
   },
   {
     slug: 'enterprise-software',
+    imageAlt: 'An engineer working on an enterprise dashboard with inventory, attendance and records panels',
     icon: 'lucide:building-2',
     title: 'Custom Software & Enterprise Solutions',
     tagline: 'Software Built Around Your Operations.',
@@ -122,6 +130,7 @@ export const services = [
   },
   {
     slug: 'web-mobile',
+    imageAlt: 'An engineer holding a phone that shows the same application as the monitor in front of him',
     icon: 'lucide:monitor-smartphone',
     title: 'Web & Mobile Application Development',
     tagline: 'Digital Experiences Across Every Platform.',
@@ -138,6 +147,7 @@ export const services = [
   },
   {
     slug: 'saas-product',
+    imageAlt: 'An engineer working on a SaaS dashboard with analytics, subscription plans and customer accounts',
     icon: 'lucide:layers',
     title: 'SaaS & Digital Product Engineering',
     tagline: 'From Product Concept to Scalable Platform.',
@@ -155,6 +165,7 @@ export const services = [
   },
   {
     slug: 'system-integration',
+    imageAlt: 'An engineer viewing a map of business systems connected through a central hub',
     icon: 'lucide:network',
     title: 'System Integration & Digital Transformation',
     tagline: 'Connected Systems. Smarter Operations.',
@@ -182,21 +193,19 @@ export const deliverySteps = [
 ];
 
 export const challenges = [
-  'Manual and repetitive business operations.',
-  'Large volumes of unstructured documents and records.',
-  'Disconnected business applications and systems.',
-  'Inefficient data collection and processing.',
-  'Limited visibility into operational performance.',
-  'Time-consuming administrative workflows.',
-  'Difficulty scaling existing software platforms.',
+  'Staff re-enter the same information across forms and applications.',
+  'Handwritten records and scanned documents are difficult to search.',
+  'Teams reconcile data by hand because their systems do not connect.',
+  'Managers wait for reports to see where work has stalled.',
+  'Existing software struggles to keep up as transaction volumes grow.',
 ];
 
 export const outcomes = [
-  { value: '~97%', label: 'extraction performance on the evaluated Siemens engineering drawing PoC dataset' },
-  { from: '3–5 days', value: '~35 min', label: 'estimated drawing workflow in the evaluated PoC, including technical validation' },
-  { value: '400+', label: 'employees supported by the INSONS onboarding and time-tracking solution' },
-  { value: '200+', label: 'properties and shops covered by the property and rental management platform' },
-  { from: '₹2 lakh', value: '₹8 lakh+', label: 'reported monthly revenue growth for OXI Gifts following implementation' },
+  { value: '~97%', label: 'extraction performance on the drawings evaluated in the Siemens proof of concept' },
+  { from: '3–5 days', value: '~35 min', label: 'estimated time per Siemens drawing in the proof of concept, including technical review' },
+  { value: '400+', label: 'employees supported by the INSONS onboarding and time-tracking platform' },
+  { value: '200+', label: 'properties and shops covered by the rental management platform' },
+  { from: '₹2 lakh', value: '₹8 lakh+', label: 'monthly revenue reported by OXI Gifts before and after implementation' },
 ];
 
 export const industries = [
@@ -256,6 +265,7 @@ export const caseStudies = [
     industry: 'Engineering & Manufacturing',
     status: 'Proof of Concept (PoC)',
     featured: true,
+    summary: 'A proof of concept that reads engineering drawings and prepares CAD files for an engineer to review, rather than redraw by hand.',
     challenge:
       'The client holds an estimated 80,000–1,00,000 engineering drawings, both hand-drawn and digitally generated. Each one went through manual data extraction, interpretation, verification and redrawing, taking about 3–5 days per drawing and limiting scale to available manpower.',
     solution:
@@ -283,6 +293,7 @@ export const caseStudies = [
     industry: 'Agriculture & Research',
     status: 'User Acceptance Testing (UAT)',
     featured: true,
+    summary: 'A conversational assistant, now in user testing, that helps farmers find answers in agricultural reference material.',
     challenge:
       'Farmers and agricultural stakeholders need intelligent, accessible guidance, but specialised agricultural knowledge is hard to reach and rarely available in a conversational form.',
     solution:
@@ -309,6 +320,7 @@ export const caseStudies = [
     title: 'Historical Patient Record Digitisation',
     industry: 'Healthcare & Institutional Records',
     featured: true,
+    summary: 'Handwritten patient records from 2001 to 2015 became searchable digital records linked to individual patient IDs.',
     challenge:
       'A national institute with a college and hospital held a large archive of handwritten patient records from 2001 to 2015 that had to be digitised into its management software ecosystem.',
     solution:
@@ -354,6 +366,7 @@ export const caseStudies = [
     title: 'Workforce Onboarding & Time Tracking',
     industry: 'Workforce & Enterprise Operations',
     featured: true,
+    summary: 'A mobile workflow connects identity documents, attendance and handwritten timesheets for a workforce of more than 400.',
     challenge:
       'INSONS is an engineering and automation company that executes construction sites and deploys manpower to other companies. With 400+ employees it struggled with slow onboarding, workforce management and tracking of working hours.',
     solution:
@@ -378,6 +391,7 @@ export const caseStudies = [
     title: 'Education Management & Assessment',
     industry: 'Education & Medical Coding',
     featured: true,
+    summary: 'Trainers manage question papers, assessments and certificates in one place and can see where a student needs support.',
     challenge:
       'MedTech Career is an education company focused on medical coding training and career guidance. It found it hard to track staff, set question papers, evaluate answers and monitor student performance.',
     solution: 'An education management and AI assessment platform with one dashboard for management.',
@@ -401,6 +415,7 @@ export const caseStudies = [
     title: 'Lead & Order Management',
     industry: 'Retail & E-commerce',
     featured: true,
+    summary: 'Sales staff receive enquiries from social ads in one place, review requirements gathered by an AI assistant and confirm orders themselves.',
     challenge:
       'OXI Gifts is a return gift company. Poor tracking of leads, orders and processes caused a big gap in sales conversion.',
     solution: 'A custom AI-powered operations and lead management tool with human-controlled sales workflows.',
